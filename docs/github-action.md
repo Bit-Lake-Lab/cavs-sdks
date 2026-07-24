@@ -1,7 +1,7 @@
 # GitHub Action (`upload-artifact`)
 
 Upload an artifact to CAVS Hub from a GitHub Actions workflow. Built on
-[`@cavs/sdk`](typescript.md). Follows the standard 17-point structure.
+[`cavs-sdk`](typescript.md). Follows the standard 17-point structure.
 
 ## 1. Requirements
 

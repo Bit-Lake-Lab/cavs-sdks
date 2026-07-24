@@ -1,5 +1,5 @@
 {
-  "name": "@cavs/sdk",
+  "name": "cavs-sdk",
   "version": "0.1.0",
   "description": "Official TypeScript/JavaScript SDK for CAVS Hub — the deduplicating, content-addressed artifact store for AI, CI/CD and game pipelines.",
   "type": "module",

@@ -1,4 +1,4 @@
-# @cavs/sdk
+# cavs-sdk
 
 Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the
 deduplicating, content-addressed artifact store for AI, CI/CD and game pipelines.
@@ -13,7 +13,7 @@ never read whole into memory — and every download is verified (`sha256 === oid
 ## Install
 
 ```bash
-npm install @cavs/sdk
+npm install cavs-sdk
 ```
 
 ## Authentication
@@ -28,7 +28,7 @@ Tokens are never printed in logs or errors. See [`../CONTRACT.md`](../CONTRACT.m
 ## Quick start
 
 ```ts
-import { CAVS } from "@cavs/sdk";
+import { CAVS } from "cavs-sdk";
 
 const client = CAVS.fromEnv();
 

@@ -2,7 +2,7 @@
  * The {@link CAVS} client — the entry point of the SDK.
  *
  * ```ts
- * import { CAVS } from "@cavs/sdk";
+ * import { CAVS } from "cavs-sdk";
  * const client = CAVS.fromEnv();
  * const art = await client.artifacts.upload({ path: "./model", project: "vision-models",
  *   name: "resnet50", kind: "model", version: "1.4.0" });

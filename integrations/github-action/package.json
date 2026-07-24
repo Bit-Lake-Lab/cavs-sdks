@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@actions/core": "^1.11.1",
-    "@cavs/sdk": "file:../../typescript"
+    "cavs-sdk": "file:../../typescript"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

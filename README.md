@@ -25,7 +25,7 @@ API, one permission model, one data plane and one set of metrics.
 | Package | Language | Status | Path |
 |---|---|---|---|
 | `cavs` | Python 3.9+ | 🟢 in this repo | [`python/`](python/) |
-| `@cavs/sdk` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
+| `cavs-sdk` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
 | `cavs upload-artifact` | GitHub Action | 🟢 in this repo | [`integrations/github-action/`](integrations/github-action/) |
 | `mlflow-cavs`, `cavs-kfp`, Airflow provider, `cavs-go`, `CAVS.SDK`, Unity/Unreal | — | 🗺️ [roadmap](docs/ROADMAP.md) | — |
 
@@ -58,11 +58,11 @@ client.artifacts.download(artifact.reference, dest="./restored")
 ### TypeScript
 
 ```bash
-npm install @cavs/sdk
+npm install cavs-sdk
 ```
 
 ```ts
-import { CAVS } from "@cavs/sdk";
+import { CAVS } from "cavs-sdk";
 
 const client = CAVS.fromEnv();
 

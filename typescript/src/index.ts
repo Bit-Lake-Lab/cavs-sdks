@@ -1,5 +1,5 @@
 /**
- * `@cavs/sdk` — the official TypeScript/JavaScript SDK for CAVS Hub.
+ * `cavs-sdk` — the official TypeScript/JavaScript SDK for CAVS Hub.
  *
  * See CONTRACT.md for the canonical wire contract this package implements.
  */

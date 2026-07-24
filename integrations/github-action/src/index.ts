@@ -1,7 +1,7 @@
-/** Entry point: wires the real `@actions/core` and `@cavs/sdk` into `run`. */
+/** Entry point: wires the real `@actions/core` and `cavs-sdk` into `run`. */
 
 import * as core from "@actions/core";
-import { CAVS } from "@cavs/sdk";
+import { CAVS } from "cavs-sdk";
 
 import { run } from "./run.js";
 
