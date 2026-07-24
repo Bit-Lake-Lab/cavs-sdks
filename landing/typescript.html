@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TypeScript SDK — CAVS SDKs</title>
-<meta name="description" content="The cavs-sdk TypeScript SDK for CAVS Hub: install, authenticate with a service account, upload and download content-addressed artifacts, with typed errors and automatic retries on Node 18+." />
+<meta name="description" content="The @cavsnode/cavs-sdk TypeScript SDK for CAVS Hub: install, authenticate with a service account, upload and download content-addressed artifacts, with typed errors and automatic retries on Node 18+." />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
 
 <section class="page-head">
   <div class="wrap">
-    <span class="eyebrow">Node 18+ · package <span class="mono">cavs-sdk</span></span>
+    <span class="eyebrow">Node 18+ · package <span class="mono">@cavsnode/cavs-sdk</span></span>
     <h1>The <span class="accent">TypeScript</span> SDK</h1>
     <p class="section-sub">A promise-based, fully typed client for CAVS Hub. Streamed hashing, presigned transfers, dedup-aware uploads and a typed error hierarchy with automatic retries — all behind <span class="mono">CAVS.fromEnv()</span>.</p>
   </div>
@@ -62,10 +62,10 @@
           <div class="term-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="title">bash</span>
-            <button class="term-copy" data-copy="npm install cavs-sdk">copy</button>
+            <button class="term-copy" data-copy="npm install @cavsnode/cavs-sdk">copy</button>
           </div>
           <div class="term-body">
-<div class="cmd"><span class="prompt">$</span> npm install cavs-sdk</div>
+<div class="cmd"><span class="prompt">$</span> npm install @cavsnode/cavs-sdk</div>
           </div>
         </div>
         <p class="lead" style="margin-top:20px;">Requires Node 18 or newer. Ships ESM + CJS with bundled type declarations. Defaults <span class="mono">X-CAVS-Integration</span> to <span class="mono">javascript-sdk</span> and sends its version in <span class="mono">User-Agent</span>.</p>
@@ -79,7 +79,7 @@
           <div class="term-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="title">upload an artifact</span>
-            <button class="term-copy" data-copy="import { CAVS } from &quot;cavs-sdk&quot;;
+            <button class="term-copy" data-copy="import { CAVS } from &quot;@cavsnode/cavs-sdk&quot;;
 
 const client = CAVS.fromEnv();
 
@@ -93,7 +93,7 @@ const artifact = await client.artifacts.upload({
 console.log(artifact.reference);">copy</button>
           </div>
           <div class="term-body">
-<div class="cmd"><span class="kw">import</span> { CAVS } <span class="kw">from</span> <span class="str">"cavs-sdk"</span>;</div>
+<div class="cmd"><span class="kw">import</span> { CAVS } <span class="kw">from</span> <span class="str">"@cavsnode/cavs-sdk"</span>;</div>
 <div class="cmd"> </div>
 <div class="cmd"><span class="kw">const</span> client = CAVS.<span class="fn">fromEnv</span>();</div>
 <div class="cmd"> </div>
@@ -123,8 +123,8 @@ console.log(artifact.reference);">copy</button>
     <div class="walk">
       <div class="walk-item reveal">
         <h3><span class="wn">1</span> Install the package</h3>
-        <p>Add <span class="mono">cavs-sdk</span> to your project and commit the lockfile for reproducible builds.</p>
-        <pre class="code"><span class="prompt">$</span> npm install cavs-sdk</pre>
+        <p>Add <span class="mono">@cavsnode/cavs-sdk</span> to your project and commit the lockfile for reproducible builds.</p>
+        <pre class="code"><span class="prompt">$</span> npm install @cavsnode/cavs-sdk</pre>
       </div>
 
       <div class="walk-item reveal">
@@ -187,7 +187,7 @@ console.<span class="fn">log</span>(artifact.reference, artifact.deduplicationRa
       </div>
       <div>
         <pre class="code"><span class="kw">import</span> { CAVS, QuotaExceededError, AuthenticationError }
-  <span class="kw">from</span> <span class="str">"cavs-sdk"</span>;
+  <span class="kw">from</span> <span class="str">"@cavsnode/cavs-sdk"</span>;
 
 <span class="kw">const</span> client = CAVS.<span class="fn">fromEnv</span>();
 <span class="kw">try</span> {

@@ -1,4 +1,4 @@
-# TypeScript SDK (`cavs-sdk`)
+# TypeScript SDK (`@cavsnode/cavs-sdk`)
 
 The official TypeScript/JavaScript client for CAVS Hub. This guide follows the
 standard 17-point structure.
@@ -11,7 +11,7 @@ standard 17-point structure.
 ## 2. Installation
 
 ```bash
-npm install cavs-sdk
+npm install @cavsnode/cavs-sdk
 ```
 
 Ships ESM + CJS with type declarations.
@@ -24,7 +24,7 @@ export CAVS_API=https://api.cavs.dev
 ```
 
 ```ts
-import { CAVS } from "cavs-sdk";
+import { CAVS } from "@cavsnode/cavs-sdk";
 const client = CAVS.fromEnv();     // or new CAVS({ token: "cavs_sk_...", api, org })
 ```
 
@@ -72,9 +72,9 @@ never logs presigned URLs.
 Prefer the [GitHub Action](github-action.md). To script it directly:
 
 ```yaml
-- run: npm i -g cavs-sdk tsx
+- run: npm i -g @cavsnode/cavs-sdk tsx
 - run: |
-    tsx -e 'import {CAVS} from "cavs-sdk"; await CAVS.fromEnv().artifacts.upload({
+    tsx -e 'import {CAVS} from "@cavsnode/cavs-sdk"; await CAVS.fromEnv().artifacts.upload({
       path:"./out", project:"vision-models", name:"classifier", kind:"model",
       version: process.env.GITHUB_SHA })'
   env:
@@ -106,7 +106,7 @@ triggers the `onDeprecation` callback.
 ## 14. Uninstall
 
 ```bash
-npm remove cavs-sdk
+npm remove @cavsnode/cavs-sdk
 ```
 
 ## 15. Migration
@@ -117,7 +117,7 @@ From hand-rolled `fetch` calls: swap them for `client.artifacts.*`. An injectabl
 ## 16. Full example
 
 ```ts
-import { CAVS } from "cavs-sdk";
+import { CAVS } from "@cavsnode/cavs-sdk";
 
 const client = CAVS.fromEnv();
 const run = await client.runs.create("vision-models", { name: "train", system: "node" });

@@ -2,7 +2,7 @@
 
 Upload a file or directory to [CAVS Hub](https://github.com/orelvis15/cavs-hub) as a
 versioned, deduplicated, content-addressed artifact — straight from a workflow.
-Built on [`cavs-sdk`](../../typescript).
+Built on [`@cavsnode/cavs-sdk`](../../typescript).
 
 ## Usage
 

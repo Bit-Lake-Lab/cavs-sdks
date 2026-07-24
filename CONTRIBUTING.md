@@ -21,7 +21,7 @@ up, make a change, and open a pull request.
 
 ```
 python/                 # `cavs`            — Python SDK
-typescript/             # `cavs-sdk`       — TypeScript/JavaScript SDK
+typescript/             # `@cavsnode/cavs-sdk`       — TypeScript/JavaScript SDK
 integrations/
   github-action/        # cavs upload-artifact GitHub Action
 spec/

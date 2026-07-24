@@ -1,10 +1,13 @@
 {
-  "name": "cavs-sdk",
+  "name": "@cavsnode/cavs-sdk",
   "version": "0.1.0",
   "description": "Official TypeScript/JavaScript SDK for CAVS Hub — the deduplicating, content-addressed artifact store for AI, CI/CD and game pipelines.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "CAVS",
+  "publishConfig": {
+    "access": "public"
+  },
   "homepage": "https://github.com/orelvis15/cavs-sdks/tree/main/typescript",
   "repository": {
     "type": "git",

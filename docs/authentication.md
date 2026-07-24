@@ -32,7 +32,7 @@ client = CAVS.from_env()                  # or CAVS(token="cavs_sk_...")
 ```
 
 ```ts
-import { CAVS } from "cavs-sdk";
+import { CAVS } from "@cavsnode/cavs-sdk";
 const client = CAVS.fromEnv();            // or new CAVS({ token: "cavs_sk_..." })
 ```
 

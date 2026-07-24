@@ -16,7 +16,7 @@ upload → first download → versioning → metadata → secrets → CI example
 metrics).
 
 - [Python SDK (`cavs`)](python.md)
-- [TypeScript SDK (`cavs-sdk`)](typescript.md)
+- [TypeScript SDK (`@cavsnode/cavs-sdk`)](typescript.md)
 - [GitHub Action (`upload-artifact`)](github-action.md)
 
 ## What's next
