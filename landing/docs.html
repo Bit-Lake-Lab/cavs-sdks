@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CAVS SDKs — Documentation</title>
+<meta name="description" content="Documentation hub for the CAVS SDKs: per-SDK guides, the canonical API contract, authentication and service accounts, architecture, and the integrations roadmap." />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script>(function(){try{var t=localStorage.getItem('cavs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="CAVS SDKs home">
+      <span class="brand-mark">C</span> CAVS <span class="tag">SDKs</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a class="nav-page" href="index.html">Home</a>
+      <a class="nav-page" href="python.html">Python</a>
+      <a class="nav-page" href="typescript.html">TypeScript</a>
+      <a class="nav-page" href="github-action.html">GitHub Action</a>
+      <a class="nav-page active" href="docs.html" aria-current="page">Docs</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        View on GitHub
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-bottom:32px;">
+  <div class="wrap">
+    <div class="reveal" style="max-width:760px;">
+      <span class="eyebrow">Documentation</span>
+      <h1>Everything to build<br>on <span class="accent">CAVS Hub</span>.</h1>
+      <p class="hero-sub">Per-SDK guides, the one canonical API contract every client implements, authentication with service accounts, the architecture, and what's coming next. The full docs live in the repository's <code>docs/</code> folder.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/orelvis15/cavs-sdks/tree/main/docs" target="_blank" rel="noopener">Browse docs/ on GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/orelvis15/cavs-sdks/blob/main/CONTRACT.md" target="_blank" rel="noopener">Read the API contract</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="anchor" id="guides">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Guides</span>
+      <h2 class="section-title">Start here.</h2>
+      <p class="section-sub">Each SDK guide follows the same structure: requirements, install, auth, first upload &amp; download, versioning, metadata, secrets, a CI example, retries, limits, common errors, compatibility, uninstall, migration, a full example and the metrics you'll see in CAVS.</p>
+    </div>
+    <div class="cards g3">
+      <a class="card reveal" href="python.html">
+        <span class="idx">// cavs</span>
+        <h3>Python SDK</h3>
+        <p>Install, authenticate and run your first upload/download from Python. Typed exceptions, streaming transfers, runs &amp; lineage.</p>
+        <span class="blue">Open the Python page →</span>
+      </a>
+      <a class="card reveal" style="transition-delay:.05s" href="typescript.html">
+        <span class="idx">// @cavs/sdk</span>
+        <h3>TypeScript SDK</h3>
+        <p>Node 18+ streaming client with ESM + CJS builds, an injectable <span class="mono">fetch</span>, and the same resource surface as Python.</p>
+        <span class="blue">Open the TypeScript page →</span>
+      </a>
+      <a class="card reveal" style="transition-delay:.1s" href="github-action.html">
+        <span class="idx">// upload-artifact</span>
+        <h3>GitHub Action</h3>
+        <p>Upload from a workflow with dedup-ratio outputs and CI attribution. OIDC support is on the roadmap.</p>
+        <span class="blue">Open the Action page →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="anchor" id="reference">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Reference</span>
+      <h2 class="section-title">Deep docs in the repo.</h2>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Document</th><th>What it covers</th></tr></thead>
+        <tbody>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/CONTRACT.md" target="_blank" rel="noopener"><code>CONTRACT.md</code></a></td><td>The canonical API: auth, endpoints, upload/download choreography, idempotency, telemetry, errors, <code>cavs://</code>.</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener"><code>docs/ARCHITECTURE.md</code></a></td><td>How the SDKs relate to the Hub and the CLI; the content-addressed data plane.</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/authentication.md" target="_blank" rel="noopener"><code>docs/authentication.md</code></a></td><td>Service accounts, <code>cavs_sk_</code> keys, scopes, token resolution and security do's &amp; don'ts.</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/python.md" target="_blank" rel="noopener"><code>docs/python.md</code></a></td><td>The full Python guide (17-point structure).</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/typescript.md" target="_blank" rel="noopener"><code>docs/typescript.md</code></a></td><td>The full TypeScript guide (17-point structure).</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/github-action.md" target="_blank" rel="noopener"><code>docs/github-action.md</code></a></td><td>The full GitHub Action guide.</td></tr>
+          <tr><td><a class="blue" href="https://github.com/orelvis15/cavs-sdks/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener"><code>docs/ROADMAP.md</code></a></td><td>Upcoming SDKs and integrations.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="anchor" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Roadmap</span>
+      <h2 class="section-title">What's next.</h2>
+      <p class="section-sub">Two SDKs and a GitHub Action ship today. These build on the same canonical contract.</p>
+    </div>
+    <div class="cards g3">
+      <div class="card reveal"><h3>MLflow <span class="badge planned">planned</span></h3><p><code>mlflow-cavs</code> — a custom artifact repository so <code>mlflow.log_artifact</code> writes to CAVS, mapping the MLflow run to a CAVS run.</p></div>
+      <div class="card reveal" style="transition-delay:.05s"><h3>Orchestrators <span class="badge planned">planned</span></h3><p>Kubeflow components (<code>cavs-kfp</code>) and an Airflow provider (<code>apache-airflow-providers-cavs</code>).</p></div>
+      <div class="card reveal" style="transition-delay:.1s"><h3>More SDKs <span class="badge planned">planned</span></h3><p>Go (<code>cavs-go</code>) and .NET (<code>CAVS.SDK</code>) — the latter powering the Unity and Unreal integrations.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="font-size:18px;"><span class="brand-mark" style="width:26px;height:26px;">C</span> CAVS SDKs</a>
+        <p class="foot-note">Official client SDKs and integrations<br>for CAVS Hub.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python</a>
+        <a href="typescript.html">TypeScript</a>
+        <a href="github-action.html">GitHub Action</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <p class="foot-note" style="margin-top:32px; opacity:.75;">© 2026 CAVS · Apache 2.0 licensed</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

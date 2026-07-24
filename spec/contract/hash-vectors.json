@@ -1,0 +1,9 @@
+{
+  "_comment": "Known sha256(content) => oid vectors. Every SDK must compute the same oid by streaming the input, regardless of chunk size. `content` is UTF-8 text unless `repeat` is set; `repeat` means the byte 0x00 repeated N times.",
+  "vectors": [
+    { "name": "empty", "content": "", "oid": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
+    { "name": "hello", "content": "hello", "oid": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824" },
+    { "name": "cavs", "content": "cavs", "oid": "f868714b727358d680e5255f3554021a7709c0464c47337d685437bdb940a83d" },
+    { "name": "one-mib-zeros", "repeat": 1048576, "oid": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58" }
+  ]
+}

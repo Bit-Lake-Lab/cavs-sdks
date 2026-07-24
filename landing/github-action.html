@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GitHub Action — CAVS SDKs</title>
+<meta name="description" content="The CAVS upload-artifact GitHub Action: upload content-addressed artifacts to CAVS Hub from any workflow, with dedup-stat outputs and a redacted CAVS_TOKEN secret." />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script>(function(){try{var t=localStorage.getItem('cavs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="CAVS SDKs home">
+      <span class="brand-mark">C</span> CAVS <span class="tag">SDKs</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a class="nav-page" href="index.html">Home</a>
+      <a class="nav-page" href="python.html">Python</a>
+      <a class="nav-page" href="typescript.html">TypeScript</a>
+      <a class="nav-page" href="github-action.html">GitHub Action</a>
+      <a class="nav-page" href="docs.html">Docs</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        View on GitHub
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">CI/CD · <span class="mono">cavs upload-artifact</span></span>
+    <h1>The <span class="accent">GitHub</span> Action</h1>
+    <p class="section-sub">Upload content-addressed artifacts to CAVS Hub straight from a workflow — no scripting. The Action wraps the same canonical API as the SDKs, dedups against what the Hub already stores, and exposes dedup stats as step outputs.</p>
+  </div>
+</section>
+
+<!-- USAGE -->
+<section style="padding-top:36px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Usage</span>
+      <h2 class="section-title">Drop it into any workflow.</h2>
+      <p class="section-sub">Reference the Action by path and tag, pass the artifact fields as inputs, and provide the token as an environment secret.</p>
+    </div>
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">.github/workflows/release.yml</span>
+        <button class="term-copy" data-copy="- name: Upload model to CAVS
+  uses: orelvis15/cavs-sdks/integrations/github-action@v1
+  with:
+    path: ./output/model
+    project: vision-models
+    name: classifier
+    kind: model
+    version: ${{ github.sha }}
+  env:
+    CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}">copy</button>
+      </div>
+      <div class="term-body">
+<div class="cmd"><span class="prompt">-</span> <span class="fn">name</span>: Upload model to CAVS</div>
+<div class="cmd">  <span class="fn">uses</span>: <span class="str">orelvis15/cavs-sdks/integrations/github-action@v1</span></div>
+<div class="cmd">  <span class="fn">with</span>:</div>
+<div class="cmd">    <span class="fn">path</span>: ./output/model</div>
+<div class="cmd">    <span class="fn">project</span>: vision-models</div>
+<div class="cmd">    <span class="fn">name</span>: classifier</div>
+<div class="cmd">    <span class="fn">kind</span>: model</div>
+<div class="cmd">    <span class="fn">version</span>: ${{ github.sha }}</div>
+<div class="cmd">  <span class="fn">env</span>:</div>
+<div class="cmd">    <span class="fn">CAVS_TOKEN</span>: ${{ secrets.CAVS_TOKEN }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INPUTS -->
+<section class="anchor" id="inputs" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Inputs</span>
+      <h2 class="section-title">Configure the upload.</h2>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Input</th><th>Required</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>path</code></td><td>yes</td><td>File or directory to upload. Directories are expanded recursively; each file is streamed and hashed.</td></tr>
+          <tr><td><code>project</code></td><td>yes</td><td>Project (an alias of repository) within the org that owns the artifact.</td></tr>
+          <tr><td><code>name</code></td><td>yes</td><td>Logical artifact name, e.g. <code>classifier</code>.</td></tr>
+          <tr><td><code>kind</code></td><td>yes</td><td>Artifact kind, e.g. <code>model</code>, <code>dataset</code>, <code>build</code>.</td></tr>
+          <tr><td><code>version</code></td><td>yes</td><td>Version label for this upload, e.g. <code>1.4.0</code> or <code>${{ github.sha }}</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUTS -->
+<section class="anchor" id="outputs" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Outputs</span>
+      <h2 class="section-title">Read back dedup stats.</h2>
+      <p class="section-sub">The finalize step returns the created version plus deduplication metrics — reference them in later steps via <span class="mono">steps.&lt;id&gt;.outputs.&lt;name&gt;</span>.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Output</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>artifact-id</code></td><td>Server-assigned id of the artifact.</td></tr>
+          <tr><td><code>artifact-reference</code></td><td>The <code>cavs://</code> reference for this version, e.g. <code>cavs://acme-ai/vision-models/model/classifier:&lt;sha&gt;</code>.</td></tr>
+          <tr><td><code>version</code></td><td>The finalized version label.</td></tr>
+          <tr><td><code>sha256</code></td><td>Content address (oid) of the artifact's top-level object.</td></tr>
+          <tr><td><code>logical-bytes</code></td><td>Total size of the artifact as presented.</td></tr>
+          <tr><td><code>physical-bytes</code></td><td>Bytes actually stored after dedup.</td></tr>
+          <tr><td><code>deduplicated-bytes</code></td><td>Bytes skipped because the Hub already had them.</td></tr>
+          <tr><td><code>deduplication-ratio</code></td><td>Fraction of the upload served from existing objects.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="term reveal" style="margin-top:24px;">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">using an output in a later step</span>
+        <button class="term-copy" data-copy="- id: upload
+  uses: orelvis15/cavs-sdks/integrations/github-action@v1
+  with:
+    path: ./output/model
+    project: vision-models
+    name: classifier
+    kind: model
+    version: ${{ github.sha }}
+  env:
+    CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}
+
+- run: echo &quot;Published ${{ steps.upload.outputs.artifact-reference }} (dedup ${{ steps.upload.outputs.deduplication-ratio }})&quot;">copy</button>
+      </div>
+      <div class="term-body">
+<div class="cmd"><span class="prompt">-</span> <span class="fn">id</span>: upload</div>
+<div class="cmd">  <span class="fn">uses</span>: <span class="str">orelvis15/cavs-sdks/integrations/github-action@v1</span></div>
+<div class="cmd">  <span class="fn">with</span>:</div>
+<div class="cmd">    <span class="fn">path</span>: ./output/model</div>
+<div class="cmd">    <span class="fn">project</span>: vision-models</div>
+<div class="cmd">    <span class="fn">name</span>: classifier</div>
+<div class="cmd">    <span class="fn">kind</span>: model</div>
+<div class="cmd">    <span class="fn">version</span>: ${{ github.sha }}</div>
+<div class="cmd">  <span class="fn">env</span>:</div>
+<div class="cmd">    <span class="fn">CAVS_TOKEN</span>: ${{ secrets.CAVS_TOKEN }}</div>
+<div class="cmd"> </div>
+<div class="cmd"><span class="prompt">-</span> <span class="fn">run</span>: echo <span class="str">"Published ${{ steps.upload.outputs.artifact-reference }}"</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECRETS / TELEMETRY -->
+<section class="anchor" id="notes" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Secrets &amp; telemetry</span>
+      <h2 class="section-title">Handled safely by default.</h2>
+    </div>
+    <div class="cards g2">
+      <div class="card reveal">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h3>Secrets</h3>
+        <p>Store the service-account key as the <span class="mono">CAVS_TOKEN</span> repository or org secret and pass it via <span class="mono">env</span>. The Action redacts the token from logs and never prints presigned URLs or full request headers. Set <span class="mono">CAVS_API</span> as an env var to target a self-hosted Hub. Use least-privilege scopes — <span class="mono">artifacts:write</span> is enough to publish.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.06s">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+        <h3>Telemetry</h3>
+        <p>Every request carries telemetry headers so uploads are attributable: the Action sets <span class="mono">X-CAVS-Integration: github-actions</span>, sends <span class="mono">X-CAVS-Integration-Version</span> and a <span class="mono">User-Agent</span>, and forwards a correlation id via <span class="mono">X-CAVS-Run-ID</span>. Deprecation notices arrive as <span class="mono">X-CAVS-Deprecation</span> and surface as workflow warnings — never as failures.</p>
+      </div>
+    </div>
+    <div class="callout blue"><strong>Idempotent finalize.</strong> Re-running a job with the same inputs sends a stable <code>Idempotency-Key</code>, so retries return the same version instead of creating duplicates.</div>
+    <div class="hero-cta" style="margin-top:34px;">
+      <a class="btn btn-primary" href="https://github.com/orelvis15/cavs-sdks/tree/main/docs/github-action.md" target="_blank" rel="noopener">Read the full Action guide →</a>
+      <a class="btn btn-ghost" href="docs.html">All docs</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="font-size:18px;"><span class="brand-mark" style="width:26px;height:26px;">C</span> CAVS SDKs</a>
+        <p class="foot-note">Official client SDKs and integrations<br>for CAVS Hub.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python</a>
+        <a href="typescript.html">TypeScript</a>
+        <a href="github-action.html">GitHub Action</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <p class="foot-note" style="margin-top:32px; opacity:.75;">© 2026 CAVS · Apache 2.0 licensed</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

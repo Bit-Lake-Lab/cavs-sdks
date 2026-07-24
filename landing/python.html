@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Python SDK — CAVS SDKs</title>
+<meta name="description" content="The cavs Python SDK for CAVS Hub: install, authenticate with a service account, upload and download content-addressed artifacts, with typed errors and automatic retries." />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script>(function(){try{var t=localStorage.getItem('cavs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="CAVS SDKs home">
+      <span class="brand-mark">C</span> CAVS <span class="tag">SDKs</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a class="nav-page" href="index.html">Home</a>
+      <a class="nav-page" href="python.html">Python</a>
+      <a class="nav-page" href="typescript.html">TypeScript</a>
+      <a class="nav-page" href="github-action.html">GitHub Action</a>
+      <a class="nav-page" href="docs.html">Docs</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        View on GitHub
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Python 3.9+ · package <span class="mono">cavs</span></span>
+    <h1>The <span class="accent">Python</span> SDK</h1>
+    <p class="section-sub">A small, typed client for CAVS Hub. Streamed hashing, presigned transfers, dedup-aware uploads, and a typed error hierarchy with automatic retries — all behind <span class="mono">CAVS.from_env()</span>.</p>
+  </div>
+</section>
+
+<!-- INSTALL + QUICKSTART -->
+<section style="padding-top:36px;">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Install</span>
+        <div class="term" style="margin-top:8px;">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="title">bash</span>
+            <button class="term-copy" data-copy="pip install cavs">copy</button>
+          </div>
+          <div class="term-body">
+<div class="cmd"><span class="prompt">$</span> pip install cavs</div>
+          </div>
+        </div>
+        <p class="lead" style="margin-top:20px;">Requires Python 3.9 or newer. The SDK sends its version in <span class="mono">User-Agent</span> and <span class="mono">X-CAVS-Integration-Version</span>, and defaults <span class="mono">X-CAVS-Integration</span> to <span class="mono">python-sdk</span>.</p>
+        <div class="hero-cta" style="margin-top:20px;">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/orelvis15/cavs-sdks/tree/main/docs/python.md" target="_blank" rel="noopener">Full Python guide →</a>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Quickstart</span>
+        <div class="term" style="margin-top:8px;">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="title">upload &amp; download</span>
+            <button class="term-copy" data-copy="from cavs import CAVS
+
+client = CAVS.from_env()          # reads CAVS_TOKEN + CAVS_API
+
+artifact = client.artifacts.upload(
+    path=&quot;./model&quot;,
+    project=&quot;vision-models&quot;,
+    name=&quot;resnet50&quot;,
+    kind=&quot;model&quot;,
+    version=&quot;1.4.0&quot;,
+    metadata={&quot;framework&quot;: &quot;pytorch&quot;, &quot;accuracy&quot;: 0.942},
+)
+print(artifact.reference)          # cavs://acme-ai/vision-models/model/resnet50:1.4.0
+
+client.artifacts.download(artifact.reference, dest=&quot;./restored&quot;)">copy</button>
+          </div>
+          <div class="term-body">
+<div class="cmd"><span class="kw">from</span> cavs <span class="kw">import</span> CAVS</div>
+<div class="cmd"> </div>
+<div class="cmd">client = CAVS.<span class="fn">from_env</span>()          <span class="comment"># reads CAVS_TOKEN + CAVS_API</span></div>
+<div class="cmd"> </div>
+<div class="cmd">artifact = client.artifacts.<span class="fn">upload</span>(</div>
+<div class="cmd">    path=<span class="str">"./model"</span>,</div>
+<div class="cmd">    project=<span class="str">"vision-models"</span>,</div>
+<div class="cmd">    name=<span class="str">"resnet50"</span>,</div>
+<div class="cmd">    kind=<span class="str">"model"</span>,</div>
+<div class="cmd">    version=<span class="str">"1.4.0"</span>,</div>
+<div class="cmd">    metadata={<span class="str">"framework"</span>: <span class="str">"pytorch"</span>, <span class="str">"accuracy"</span>: <span class="num">0.942</span>},</div>
+<div class="cmd">)</div>
+<div class="cmd"><span class="fn">print</span>(artifact.reference)          <span class="comment"># cavs://…/resnet50:1.4.0</span></div>
+<div class="cmd"> </div>
+<div class="cmd">client.artifacts.<span class="fn">download</span>(artifact.reference, dest=<span class="str">"./restored"</span>)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATION STEPS -->
+<section class="anchor" id="steps">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Integration steps</span>
+      <h2 class="section-title">From install to CI.</h2>
+      <p class="section-sub">Five steps take you from an empty environment to an artifact uploaded and restored inside a pipeline.</p>
+    </div>
+
+    <div class="walk">
+      <div class="walk-item reveal">
+        <h3><span class="wn">1</span> Install the package</h3>
+        <p>Add <span class="mono">cavs</span> to your project. Pin it in <span class="mono">requirements.txt</span> or your lockfile for reproducible builds.</p>
+        <pre class="code"><span class="prompt">$</span> pip install cavs</pre>
+      </div>
+
+      <div class="walk-item reveal">
+        <h3><span class="wn">2</span> Create a service account &amp; export a token</h3>
+        <p>In the CAVS dashboard, create a <strong>service account</strong> scoped to <span class="mono">artifacts:read</span> and <span class="mono">artifacts:write</span>, then export its key. Service-account keys start with <span class="mono">cavs_sk_</span> and never expire on their own — rotate them, and never commit them.</p>
+        <pre class="code"><span class="prompt">$</span> export CAVS_TOKEN=<span class="str">cavs_sk_...</span>
+<span class="prompt">$</span> export CAVS_API=<span class="str">https://api.cavs.dev</span>   <span class="comment"># or your self-hosted Hub</span></pre>
+      </div>
+
+      <div class="walk-item reveal">
+        <h3><span class="wn">3</span> Your first upload</h3>
+        <p><span class="mono">upload()</span> streams a sha256 for every file, opens a session, skips objects the Hub already has, PUTs the rest to presigned URLs, then finalizes a new artifact version and returns dedup stats.</p>
+        <pre class="code"><span class="kw">from</span> cavs <span class="kw">import</span> CAVS
+
+client = CAVS.<span class="fn">from_env</span>()
+artifact = client.artifacts.<span class="fn">upload</span>(
+    path=<span class="str">"./model"</span>, project=<span class="str">"vision-models"</span>,
+    name=<span class="str">"resnet50"</span>, kind=<span class="str">"model"</span>, version=<span class="str">"1.4.0"</span>,
+)
+<span class="fn">print</span>(artifact.reference, artifact.deduplication_ratio)</pre>
+      </div>
+
+      <div class="walk-item reveal">
+        <h3><span class="wn">4</span> Your first download</h3>
+        <p><span class="mono">download()</span> authorizes the object ids, streams each to a temp file while hashing, verifies <span class="mono">sha256 == oid</span> (raising <span class="mono">ChecksumError</span> on mismatch), then atomically renames into place.</p>
+        <pre class="code">client.artifacts.<span class="fn">download</span>(
+    <span class="str">"cavs://acme-ai/vision-models/model/resnet50:1.4.0"</span>,
+    dest=<span class="str">"./restored"</span>,
+)</pre>
+      </div>
+
+      <div class="walk-item reveal">
+        <h3><span class="wn">5</span> Use it in CI</h3>
+        <p>Store the token as a secret and call the SDK from any job. The example below publishes a build artifact keyed by the commit sha.</p>
+        <pre class="code"><span class="comment"># .github/workflows/publish.yml (job step)</span>
+<span class="prompt">-</span> <span class="fn">run</span>: pip install cavs &amp;&amp; python publish.py
+  <span class="fn">env</span>:
+    CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}
+    CAVS_API: https://api.cavs.dev</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERRORS / RETRIES -->
+<section class="anchor" id="errors" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Errors &amp; retries</span>
+      <h2 class="section-title">Typed failures, safe retries.</h2>
+    </div>
+    <div class="split center">
+      <div>
+        <p class="lead">Every failure raises a subclass of <span class="mono">CAVSError</span>, so you can handle exactly the case you care about. Transient failures (429, 5xx, transport) are retried automatically — up to 4 attempts with exponential backoff and jitter, honouring <span class="mono">Retry-After</span> (capped ~30s).</p>
+        <ul class="bullets">
+          <li><span class="mono">AuthenticationError</span> — 401, bad or missing token</li>
+          <li><span class="mono">AuthorizationError</span> — 403, missing scope</li>
+          <li><span class="mono">NotFoundError</span> — 404 · <span class="mono">ConflictError</span> — 409</li>
+          <li><span class="mono">QuotaExceededError</span> — 413 / 402</li>
+          <li><span class="mono">RateLimitError</span> — 429 (respects <span class="mono">Retry-After</span>)</li>
+          <li><span class="mono">ChecksumError</span> — download hash mismatch</li>
+        </ul>
+      </div>
+      <div>
+        <pre class="code"><span class="kw">from</span> cavs <span class="kw">import</span> CAVS
+<span class="kw">from</span> cavs.errors <span class="kw">import</span> (
+    AuthenticationError, QuotaExceededError, ChecksumError,
+)
+
+client = CAVS.<span class="fn">from_env</span>()
+<span class="kw">try</span>:
+    client.artifacts.<span class="fn">upload</span>(path=<span class="str">"./model"</span>, project=<span class="str">"p"</span>,
+                            name=<span class="str">"m"</span>, kind=<span class="str">"model"</span>, version=<span class="str">"1.0.0"</span>)
+<span class="kw">except</span> QuotaExceededError:
+    <span class="fn">alert</span>(<span class="str">"storage quota hit — clean up old versions"</span>)
+<span class="kw">except</span> AuthenticationError:
+    <span class="fn">alert</span>(<span class="str">"CAVS_TOKEN is invalid or expired"</span>)</pre>
+        <div class="callout blue"><strong>Redaction is on by default.</strong> The token never appears in <code>repr()</code>, exceptions, or logs — it is shown as <code>cavs_sk_…abcd</code>.</div>
+      </div>
+    </div>
+    <div class="hero-cta" style="margin-top:34px;">
+      <a class="btn btn-primary" href="https://github.com/orelvis15/cavs-sdks/tree/main/docs/python.md" target="_blank" rel="noopener">Read the full Python guide →</a>
+      <a class="btn btn-ghost" href="docs.html">All docs</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="font-size:18px;"><span class="brand-mark" style="width:26px;height:26px;">C</span> CAVS SDKs</a>
+        <p class="foot-note">Official client SDKs and integrations<br>for CAVS Hub.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python</a>
+        <a href="typescript.html">TypeScript</a>
+        <a href="github-action.html">GitHub Action</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/orelvis15/cavs-sdks" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <p class="foot-note" style="margin-top:32px; opacity:.75;">© 2026 CAVS · Apache 2.0 licensed</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

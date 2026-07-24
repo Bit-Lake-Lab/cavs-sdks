@@ -1,0 +1,65 @@
+{
+  "_comment": "Shared cavs:// parse/format vectors. Consumed by every SDK and by the cavshub Go server. A parser is correct iff it produces `parsed` for each `uri` (or errors when parsed is null), and reformats `parsed` back to `canonical`.",
+  "valid": [
+    {
+      "uri": "cavs://acme-ai/vision-models/model/resnet50:1.4.0",
+      "canonical": "cavs://acme-ai/vision-models/model/resnet50:1.4.0",
+      "parsed": {
+        "org": "acme-ai",
+        "project": "vision-models",
+        "kind": "model",
+        "name": "resnet50",
+        "version": "1.4.0",
+        "oid": null,
+        "immutable": false
+      }
+    },
+    {
+      "uri": "cavs://acme-ai/vision-models/model/resnet50@sha256:abc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+      "canonical": "cavs://acme-ai/vision-models/model/resnet50@sha256:abc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+      "parsed": {
+        "org": "acme-ai",
+        "project": "vision-models",
+        "kind": "model",
+        "name": "resnet50",
+        "version": null,
+        "oid": "abc123def4567890abc123def4567890abc123def4567890abc123def4567890",
+        "immutable": true
+      }
+    },
+    {
+      "uri": "cavs://org/proj/dataset/imagenet:2026.07.24",
+      "canonical": "cavs://org/proj/dataset/imagenet:2026.07.24",
+      "parsed": {
+        "org": "org",
+        "project": "proj",
+        "kind": "dataset",
+        "name": "imagenet",
+        "version": "2026.07.24",
+        "oid": null,
+        "immutable": false
+      }
+    },
+    {
+      "uri": "cavs://o/p/game-build/win64-shipping:v2",
+      "canonical": "cavs://o/p/game-build/win64-shipping:v2",
+      "parsed": {
+        "org": "o",
+        "project": "p",
+        "kind": "game-build",
+        "name": "win64-shipping",
+        "version": "v2",
+        "oid": null,
+        "immutable": false
+      }
+    }
+  ],
+  "invalid": [
+    { "uri": "http://acme-ai/vision-models/model/resnet50:1.4.0", "reason": "wrong scheme" },
+    { "uri": "cavs://acme-ai/vision-models/model/resnet50", "reason": "missing version and oid" },
+    { "uri": "cavs://acme-ai/vision-models/resnet50:1.4.0", "reason": "missing kind segment" },
+    { "uri": "cavs:///vision-models/model/resnet50:1.4.0", "reason": "empty org" },
+    { "uri": "cavs://acme-ai/vision-models/model/resnet50@sha256:xyz", "reason": "oid not 64 hex" },
+    { "uri": "cavs://acme-ai/vision-models/model/resnet50:1.4.0@sha256:abc123def4567890abc123def4567890abc123def4567890abc123def4567890", "reason": "both version and oid" }
+  ]
+}

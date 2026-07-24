@@ -1,0 +1,51 @@
+name: "CAVS — Upload Artifact"
+description: "Upload a file or directory to CAVS Hub as a versioned, deduplicated, content-addressed artifact."
+author: "CAVS"
+branding:
+  icon: "upload-cloud"
+  color: "blue"
+
+inputs:
+  path:
+    description: "File or directory to upload."
+    required: true
+  project:
+    description: "Project (repository slug or id) to upload into."
+    required: true
+  name:
+    description: "Artifact name."
+    required: true
+  kind:
+    description: "Artifact kind (model, dataset, game-build, …)."
+    required: true
+  version:
+    description: "Version tag for this artifact."
+    required: true
+  org:
+    description: "Organization slug (optional; defaults to the token's org)."
+    required: false
+  api:
+    description: "CAVS Hub API base URL (optional; defaults to $CAVS_API or the public Hub)."
+    required: false
+
+outputs:
+  artifact-id:
+    description: "The id of the created artifact."
+  artifact-reference:
+    description: "The canonical cavs:// reference for the uploaded version."
+  version:
+    description: "The version that was created."
+  sha256:
+    description: "The artifact's sha256 (root oid)."
+  logical-bytes:
+    description: "Total logical bytes of the artifact."
+  physical-bytes:
+    description: "Physical bytes stored after deduplication."
+  deduplicated-bytes:
+    description: "Bytes saved by deduplication."
+  deduplication-ratio:
+    description: "Deduplicated bytes / logical bytes (0–1)."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
