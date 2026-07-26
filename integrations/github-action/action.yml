@@ -16,7 +16,7 @@ inputs:
     description: "Artifact name."
     required: true
   kind:
-    description: "Artifact kind (model, dataset, game-build, …)."
+    description: "Artifact kind (model, dataset, app-build, game-build, …)."
     required: true
   version:
     description: "Version tag for this artifact."

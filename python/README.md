@@ -1,7 +1,7 @@
 # cavs — Python SDK for CAVS Hub
 
 Official Python client for [CAVS Hub](https://github.com/orelvis15/cavs-hub), the
-content-addressed, deduplicating artifact store for AI, CI/CD and game pipelines.
+content-addressed, deduplicating artifact store for AI, CI/CD and build pipelines.
 It speaks the same canonical API the CLI uses — one API, one permission model, one
 data plane. The wire behaviour is defined in [`../CONTRACT.md`](../CONTRACT.md) and
 pinned by the shared vectors in [`../spec/contract/`](../spec/contract/).

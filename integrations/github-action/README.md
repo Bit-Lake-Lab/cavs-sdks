@@ -34,7 +34,7 @@ Built on [`@cavsnode/cavs-sdk`](../../typescript).
 | `path` | yes | File or directory to upload. |
 | `project` | yes | Project (repository slug or id) to upload into. |
 | `name` | yes | Artifact name. |
-| `kind` | yes | Artifact kind (`model`, `dataset`, `game-build`, …). |
+| `kind` | yes | Artifact kind (`model`, `dataset`, `app-build`, `game-build`, …). |
 | `version` | yes | Version tag. |
 | `org` | no | Organization slug (defaults to the token's org). |
 | `api` | no | Hub API base URL (defaults to `$CAVS_API` or the public Hub). |

@@ -2,7 +2,7 @@
 
 # CAVS SDKs
 
-**Official client SDKs and integrations for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the deduplicating artifact store for AI, CI/CD and game pipelines.**
+**Official client SDKs and integrations for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the deduplicating artifact store for AI, CI/CD and build pipelines.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](python/)

@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CAVS SDKs — Official clients for CAVS Hub</title>
-<meta name="description" content="Official SDKs for CAVS Hub — one API for AI, CI/CD and game pipelines. Content-addressed dedup, streaming upload/download, typed errors and runs & lineage, in Python, TypeScript and a GitHub Action." />
+<meta name="description" content="Official SDKs for CAVS Hub — one API for AI, CI/CD and build pipelines. Content-addressed dedup, streaming upload/download, typed errors and runs & lineage, in Python, TypeScript and a GitHub Action." />
 <meta name="theme-color" content="#0A0E1A" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="CAVS SDKs — one API for AI, CI/CD and game pipelines" />
+<meta property="og:title" content="CAVS SDKs — one API for AI, CI/CD and build pipelines" />
 <meta property="og:description" content="Official client SDKs and integrations for CAVS Hub, the deduplicating artifact store." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +55,7 @@
     <div class="hero-grid">
       <div class="reveal">
         <span class="eyebrow">Official SDKs for CAVS Hub</span>
-        <h1>One API for <span class="accent">AI, CI/CD<br>and game</span> pipelines.</h1>
+        <h1>One API for <span class="accent">AI, CI/CD<br>and build</span> pipelines.</h1>
         <p class="hero-sub">CAVS Hub stores large artifacts once and delivers only the bytes a client is missing — content-addressed, deduplicated, versioned and traceable. These SDKs let your pipelines talk to the <strong>same canonical API</strong> the CLI uses: one auth model, one data plane, one set of metrics.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="python.html">Get started with Python</a>
@@ -262,7 +262,7 @@ export CAVS_API=https://api.cavs.dev">copy</button>
       <h2 class="section-title">Questions.</h2>
     </div>
     <div class="faq">
-      <div class="faq-item"><button class="faq-q">What is CAVS Hub?</button><div class="faq-a"><p>A deduplicating artifact store for AI, CI/CD and game pipelines. It stores large artifacts once, addressed by content, and delivers only the bytes a client is missing — versioned and traceable. These SDKs are the official clients for its API.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What is CAVS Hub?</button><div class="faq-a"><p>A deduplicating artifact store for AI, CI/CD and build pipelines. It stores large artifacts once, addressed by content, and delivers only the bytes a client is missing — versioned and traceable. These SDKs are the official clients for its API.</p></div></div>
       <div class="faq-item"><button class="faq-q">How does deduplication work?</button><div class="faq-a"><p>Every object is addressed by the lowercase hex <code>sha256</code> of its bytes — the <code>oid</code>. When you upload, the SDK reports each object's oid and size; the server replies which already <code>exists</code>, and the SDK skips the transfer for those. Uploading an unchanged file costs no bytes.</p></div></div>
       <div class="faq-item"><button class="faq-q">Do large files pass through the API server?</button><div class="faq-a"><p>No. Bytes stream directly to object storage over presigned URLs — the control plane only coordinates the session. Downloads work the same way and are verified against the oid before the file is written.</p></div></div>
       <div class="faq-item"><button class="faq-q">Can I point the SDKs at a self-hosted Hub?</button><div class="faq-a"><p>Yes. Set <code>CAVS_API</code> to your Hub's base URL (default <code>https://api.cavs.dev</code>). Everything else — auth, endpoints, the <code>cavs://</code> URI scheme — is identical.</p></div></div>
