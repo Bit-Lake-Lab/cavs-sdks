@@ -115,9 +115,9 @@ jobs:
         id: cavs
         with:
           path: ./dist
-          project: my-game
+          project: my-app
           name: win64-shipping
-          kind: game-build
+          kind: app-build
           version: ${{ github.ref_name }}
         env:
           CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}

@@ -1,7 +1,7 @@
 # @cavsnode/cavs-sdk
 
 Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the
-deduplicating, content-addressed artifact store for AI, CI/CD and game pipelines.
+deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines.
 
 It talks to the same canonical `/api/v1` API the CLI uses (see
 [`../CONTRACT.md`](../CONTRACT.md)). Uploads and downloads **stream** — files are

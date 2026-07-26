@@ -36,7 +36,7 @@ export interface UploadOptions {
   project: string;
   /** Artifact name. */
   name: string;
-  /** Artifact kind (e.g. `model`, `dataset`, `game-build`). */
+  /** Artifact kind (e.g. `model`, `dataset`, `app-build`). */
   kind: string;
   /** Logical version tag. */
   version: string;
