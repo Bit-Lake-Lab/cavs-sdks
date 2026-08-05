@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0e14;
+  --color-panel: #121722;
+  --color-edge: #1f2735;
+  --color-muted: #8b97ab;
+  --color-accent: #4ade80;
+  --color-accent-dim: #16663a;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #e6ebf2;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+code,
+pre,
+.mono {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+/* A key can be long and must stay readable without stretching its table. */
+.break-key {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
