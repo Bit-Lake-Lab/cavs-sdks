@@ -9,14 +9,37 @@ garbage afterwards.
 ## Setup
 
 ```bash
-cd dedup/sdk && npm ci && npm run build   # the app consumes the SDK from source
-cd ../playground && npm ci
-cp .env.example .env.local                # fill in CAVS_API, CAVS_TOKEN, CAVS_ORG
-npm run dev                               # http://localhost:3000
+./run.sh
 ```
 
-You need a service-account token (`cavs_sk_…`) from the CAVS dashboard and the id of
-an organization entitled to use dedup.
+That is the whole thing. It installs both packages, builds the SDK if `dist/` is
+missing or older than its sources, creates `.env.local` from the example if it is not
+there, and starts the dev server on <http://localhost:3000>.
+
+```bash
+./run.sh          # dev server with hot reload (default)
+./run.sh prod     # production build, then serve it
+./run.sh check    # install, typecheck, test and build — no server
+PORT=4000 ./run.sh
+```
+
+Then fill in `.env.local`: you need a service-account token (`cavs_sk_…`) from the
+CAVS dashboard and the id of an organization entitled to use dedup. Until you do, the
+app starts and shows a setup screen rather than failing.
+
+<details>
+<summary>Doing it by hand</summary>
+
+```bash
+cd dedup/sdk && npm ci && npm run build   # the app consumes the SDK from source
+cd ../playground && npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Building the SDK first is not optional — skipping it is how you end up debugging the
+app against a stale `dist/`.
+</details>
 
 ## Where the token lives
 
@@ -73,6 +96,8 @@ The uploader uses `XMLHttpRequest` rather than `fetch` for one reason: it is sti
 only way to get upload progress events in a browser.
 
 ## Scripts
+
+`./run.sh` is the front door. The underlying npm scripts, if you want them directly:
 
 ```bash
 npm run dev        # development server
