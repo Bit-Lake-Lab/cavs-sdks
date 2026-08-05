@@ -1,0 +1,68 @@
+{
+  "name": "@cavsnode/dedup-sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the CAVS Deduplication Service — content-defined chunking, tenant-scoped deduplication and versioned objects over your own object storage.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "CAVS",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/orelvis15/cavs-sdks/tree/main/dedup/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orelvis15/cavs-sdks.git",
+    "directory": "dedup/sdk"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "cavs",
+    "deduplication",
+    "dedup",
+    "content-addressed",
+    "fastcdc",
+    "blake3",
+    "object-storage",
+    "s3",
+    "sdk"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^20.14.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
