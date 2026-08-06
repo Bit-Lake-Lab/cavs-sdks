@@ -26,13 +26,46 @@ npm install @cavsnode/dedup-sdk
 ## Authentication
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...          # a service-account key from the dashboard
-export CAVS_API=https://api.cavs.dev   # or your self-hosted Hub
-export CAVS_ORG=<organization id>
+export CAVS_TOKEN=cavs_ci_...          # an access token from the dashboard
+export CAVS_API=https://cavsnode.com   # or your self-hosted Hub
+export CAVS_ORG=<organization slug or id>
 ```
 
 The token is sent as `Authorization: Bearer …` and never appears in a log line, a
 message or an error.
+
+Issue one from **Dedup → Connect → Generate token**, or from **Organization
+settings → Tokens**. Tokens start with `cavs_pat_`, `cavs_ci_` or `cavs_repo_`.
+
+### Which scope each call needs
+
+| Scope | Covers |
+|---|---|
+| `dedup:read` | `objects.get`/`head`/`exists`/`list`/`listVersions`, `domains.get`/`usage`/`listNamespaces`/`listPacks`/`listIndexes`/`listGCRuns`/`listExports`, `organizations.entitlement`/`usage`/`listDomains`, `namespaces.get` |
+| `dedup:write` | Everything above, plus `objects.put`/`delete`, `batchCheck` and the proof endpoints |
+| `dedup:admin` | Everything above, plus `domains.update`/`delete`/`createNamespace`, `namespaces.update`/`delete`, `publishIndex`, `startGC`, `rotateKeys`, `listKeys`, the credential endpoints and `createExport` |
+
+Most applications want `dedup:write` and nothing else. `dedup:admin` can delete
+bytes and spend money; give it to the automation that runs collections, not to the
+service that stores objects.
+
+### Token kinds
+
+A **PAT** (`cavs_pat_`) acts as the person who created it, so its effective
+permission is *their role ∩ its scopes* — it loses access the moment they are
+demoted. A **CI** token (`cavs_ci_`) has no user behind it and is authorized by its
+scopes alone, which is what you want for a deployment that must keep working when
+people change roles.
+
+### Restricting a token to one domain
+
+A token can be bound to a single deduplication domain, and optionally to a single
+namespace inside it. Anything outside the binding answers `404`, and a bound token
+cannot create a new domain or namespace to escape it. Bind in the token dialog, or
+over the API with `dedup_domain_id` / `dedup_namespace_id`.
+
+This is the containment worth having: the credential your build agent holds should
+reach the one bucket it writes to, not everything your organization has stored.
 
 ## Quick start
 

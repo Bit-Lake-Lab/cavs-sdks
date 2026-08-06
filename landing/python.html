@@ -139,7 +139,7 @@ client.artifacts.download(artifact.reference, dest=&quot;./restored&quot;)">copy
         <h3><span class="wn">2</span> Create a service account &amp; export a token</h3>
         <p>In the CAVS dashboard, create a <strong>service account</strong> scoped to <span class="mono">artifacts:read</span> and <span class="mono">artifacts:write</span>, then export its key. Service-account keys start with <span class="mono">cavs_sk_</span> and never expire on their own — rotate them, and never commit them.</p>
         <pre class="code"><span class="prompt">$</span> export CAVS_TOKEN=<span class="str">cavs_sk_...</span>
-<span class="prompt">$</span> export CAVS_API=<span class="str">https://api.cavs.dev</span>   <span class="comment"># or your self-hosted Hub</span></pre>
+<span class="prompt">$</span> export CAVS_API=<span class="str">https://cavsnode.com</span>   <span class="comment"># or your self-hosted Hub</span></pre>
       </div>
 
       <div class="walk-item reveal">
@@ -171,7 +171,7 @@ artifact = client.artifacts.<span class="fn">upload</span>(
 <span class="prompt">-</span> <span class="fn">run</span>: pip install cavs &amp;&amp; python publish.py
   <span class="fn">env</span>:
     CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}
-    CAVS_API: https://api.cavs.dev</pre>
+    CAVS_API: https://cavsnode.com</pre>
       </div>
     </div>
   </div>

@@ -20,7 +20,7 @@ npm install @cavsnode/cavs-sdk
 
 ```bash
 export CAVS_TOKEN=cavs_sk_...          # a service-account key from the dashboard
-export CAVS_API=https://api.cavs.dev   # or your self-hosted Hub
+export CAVS_API=https://cavsnode.com   # or your self-hosted Hub
 ```
 
 Tokens are never printed in logs or errors. See [`../CONTRACT.md`](../CONTRACT.md) §2.

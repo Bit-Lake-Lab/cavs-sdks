@@ -38,7 +38,10 @@ from .exceptions import (
 )
 from .telemetry import telemetry_headers
 
-DEFAULT_API = "https://api.cavs.dev"
+# The Hub is served from the main domain, not an `api.` subdomain: nginx proxies
+# /api/ to the control plane. This used to be `api.cavs.dev`, a hostname that has
+# never had a DNS record, so a client built without CAVS_API failed to resolve.
+DEFAULT_API = "https://cavsnode.com"
 API_PREFIX = "/api/v1"
 
 # Statuses that trigger an automatic retry.

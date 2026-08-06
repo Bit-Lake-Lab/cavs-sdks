@@ -232,7 +232,7 @@ function Setup() {
           <code className="text-white">.env.local</code> and fill it in:
         </p>
         <pre className="mono overflow-x-auto rounded-lg border border-edge bg-ink px-4 py-3 text-xs">
-          {`CAVS_API=https://api.cavs.dev
+          {`CAVS_API=https://cavsnode.com
 CAVS_TOKEN=cavs_sk_...
 CAVS_ORG=<your organization id>`}
         </pre>

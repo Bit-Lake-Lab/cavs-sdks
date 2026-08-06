@@ -55,7 +55,7 @@ body:
       placeholder: |
         OS: macOS 15 / Ubuntu 24.04 / Windows 11
         Runtime: Python 3.12 / Node 20
-        Hub: api.cavs.dev / self-hosted
+        Hub: cavsnode.com / self-hosted
     validations:
       required: true
   - type: textarea

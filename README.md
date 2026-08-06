@@ -97,7 +97,7 @@ Create a **service account** in the CAVS dashboard and export its key:
 
 ```bash
 export CAVS_TOKEN=cavs_sk_...
-export CAVS_API=https://api.cavs.dev        # or your self-hosted Hub
+export CAVS_API=https://cavsnode.com        # or your self-hosted Hub
 ```
 
 Never commit tokens. SDKs redact them from logs and errors. See

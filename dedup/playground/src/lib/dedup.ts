@@ -24,7 +24,7 @@ export function dedup(): CAVSDedup {
 
   cached = new CAVSDedup({
     token,
-    baseUrl: process.env.CAVS_API ?? "https://api.cavs.dev",
+    baseUrl: process.env.CAVS_API ?? "https://cavsnode.com",
     basePath: process.env.CAVS_DEDUP_BASE_PATH ?? "/api/v1/dedup",
     organizationId: process.env.CAVS_ORG,
     userAgent: "cavs-dedup-playground",

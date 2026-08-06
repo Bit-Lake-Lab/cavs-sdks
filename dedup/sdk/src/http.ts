@@ -35,7 +35,7 @@ export type HttpBody = NonNullable<RequestInit["body"]>;
 export type BodyFactory = () => HttpBody;
 
 export interface HttpClientOptions {
-  /** Hub base URL, e.g. `https://api.cavs.dev`. */
+  /** Hub base URL, e.g. `https://cavsnode.com`. */
   baseUrl: string;
   /** Path the dedup API is mounted on (default `/api/v1/dedup`). */
   basePath?: string;

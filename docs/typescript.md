@@ -20,7 +20,7 @@ Ships ESM + CJS with type declarations.
 
 ```bash
 export CAVS_TOKEN=cavs_sk_...
-export CAVS_API=https://api.cavs.dev
+export CAVS_API=https://cavsnode.com
 ```
 
 ```ts
