@@ -16,8 +16,13 @@ import { OrganizationsResource } from "./resources/organizations.js";
 import { ObjectsResource, batchCheck } from "./resources/objects.js";
 import type { BatchCheckChunk, BatchCheckResult } from "./types.js";
 
-/** Default Hub host, overridable with `CAVS_API`. */
-export const DEFAULT_API = "https://api.cavs.dev";
+/**
+ * Default Hub host, overridable with `CAVS_API`.
+ *
+ * The main domain, not an `api.` subdomain — nginx proxies `/api/` to the control
+ * plane. The previous default, `api.cavs.dev`, has never resolved.
+ */
+export const DEFAULT_API = "https://cavsnode.com";
 /** Where the dedup service is mounted on the Hub. */
 export const DEFAULT_BASE_PATH = "/api/v1/dedup";
 
@@ -86,7 +91,7 @@ export class CAVSDedup {
    * Build a client from the environment:
    *
    *   CAVS_TOKEN  — required
-   *   CAVS_API    — Hub base URL     (default https://api.cavs.dev)
+   *   CAVS_API    — Hub base URL     (default https://cavsnode.com)
    *   CAVS_ORG    — default org id
    *   CAVS_DEDUP_BASE_PATH — mount path (default /api/v1/dedup)
    *

@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="text-sm font-semibold">CAVS Dedup Playground</span>
             </Link>
             <span className="mono text-[11px] text-muted">
-              {process.env.CAVS_API ?? "https://api.cavs.dev"}
+              {process.env.CAVS_API ?? "https://cavsnode.com"}
             </span>
           </div>
         </header>

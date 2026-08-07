@@ -13,7 +13,7 @@ run against every SDK.
 
 ## 1. Base URL and versioning
 
-- Base URL comes from `CAVS_API` (default `https://api.cavs.dev`; dev
+- Base URL comes from `CAVS_API` (default `https://cavsnode.com`; dev
   `http://localhost:8080`).
 - All control-plane calls are under **`/api/v1`**. Health is `/healthz` (no prefix).
 - SDKs follow **Semantic Versioning**. Each SDK sends its version in `User-Agent`

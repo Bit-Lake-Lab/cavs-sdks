@@ -43,3 +43,6 @@ testing/.stack-data/
 # Keep the GitHub Action's committed bundle despite the generic dist/ ignore above.
 !integrations/github-action/dist/
 !integrations/github-action/dist/index.js
+
+# Local agent/editor state, never shared.
+.claude/

@@ -6,7 +6,7 @@ The official Python client for CAVS Hub. This guide follows the standard
 ## 1. Requirements
 
 - Python **3.9+**.
-- A CAVS Hub endpoint (`https://api.cavs.dev` or self-hosted) and a
+- A CAVS Hub endpoint (`https://cavsnode.com` or self-hosted) and a
   service-account key (`cavs_sk_…`).
 
 ## 2. Installation
@@ -19,7 +19,7 @@ pip install cavs
 
 ```bash
 export CAVS_TOKEN=cavs_sk_...
-export CAVS_API=https://api.cavs.dev
+export CAVS_API=https://cavsnode.com
 ```
 
 ```python

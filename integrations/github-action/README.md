@@ -18,7 +18,7 @@ Built on [`@cavsnode/cavs-sdk`](../../typescript).
     version: ${{ github.sha }}
   env:
     CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}   # a cavs_sk_… service-account key
-    # CAVS_API: https://api.cavs.dev        # optional; or use the `api` input
+    # CAVS_API: https://cavsnode.com        # optional; or use the `api` input
 
 - name: Show dedup savings
   run: |

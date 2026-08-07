@@ -57,7 +57,7 @@ resolved in this order: an explicit `token=` argument, then `$CAVS_TOKEN`.
 
 ```bash
 export CAVS_TOKEN=cavs_sk_...
-export CAVS_API=https://api.cavs.dev        # default; use http://localhost:8080 for dev
+export CAVS_API=https://cavsnode.com        # default; use http://localhost:8080 for dev
 ```
 
 Other environment variables:
@@ -65,14 +65,14 @@ Other environment variables:
 | Variable | Purpose |
 |---|---|
 | `CAVS_TOKEN` | Auth token (`cavs_sk_…`, `cavs_pat_…`, …) |
-| `CAVS_API` | Base URL (default `https://api.cavs.dev`) |
+| `CAVS_API` | Base URL (default `https://cavsnode.com`) |
 | `CAVS_ORG` | Default organization slug |
 | `CAVS_CA_BUNDLE` | Path to a custom CA bundle for TLS verification |
 
 Or construct explicitly:
 
 ```python
-client = CAVS(token="cavs_sk_...", api="https://api.cavs.dev", org="acme-ai")
+client = CAVS(token="cavs_sk_...", api="https://cavsnode.com", org="acme-ai")
 ```
 
 ### `project` and `org` resolution

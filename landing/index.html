@@ -207,7 +207,7 @@ print(artifact.reference)">copy</button>
             <span class="title">bash — from zero to first upload</span>
             <button class="term-copy" data-copy="pip install cavs
 export CAVS_TOKEN=cavs_sk_...
-export CAVS_API=https://api.cavs.dev">copy</button>
+export CAVS_API=https://cavsnode.com">copy</button>
           </div>
           <div class="term-body">
 <div class="cmd"><span class="comment"># 1 · install</span></div>
@@ -215,7 +215,7 @@ export CAVS_API=https://api.cavs.dev">copy</button>
 <div class="cmd"> </div>
 <div class="cmd"><span class="comment"># 2 · authenticate (service-account key)</span></div>
 <div class="cmd"><span class="prompt">$</span> export CAVS_TOKEN=<span class="str">cavs_sk_...</span></div>
-<div class="cmd"><span class="prompt">$</span> export CAVS_API=<span class="str">https://api.cavs.dev</span></div>
+<div class="cmd"><span class="prompt">$</span> export CAVS_API=<span class="str">https://cavsnode.com</span></div>
 <div class="cmd"> </div>
 <div class="cmd"><span class="comment"># 3 · upload from Python</span></div>
 <div class="cmd"><span class="prompt">$</span> python -c <span class="str">"from cavs import CAVS; CAVS.from_env().artifacts.upload(path='./model', project='vision-models', name='resnet50', kind='model', version='1.4.0')"</span></div>
@@ -265,7 +265,7 @@ export CAVS_API=https://api.cavs.dev">copy</button>
       <div class="faq-item"><button class="faq-q">What is CAVS Hub?</button><div class="faq-a"><p>A deduplicating artifact store for AI, CI/CD and build pipelines. It stores large artifacts once, addressed by content, and delivers only the bytes a client is missing — versioned and traceable. These SDKs are the official clients for its API.</p></div></div>
       <div class="faq-item"><button class="faq-q">How does deduplication work?</button><div class="faq-a"><p>Every object is addressed by the lowercase hex <code>sha256</code> of its bytes — the <code>oid</code>. When you upload, the SDK reports each object's oid and size; the server replies which already <code>exists</code>, and the SDK skips the transfer for those. Uploading an unchanged file costs no bytes.</p></div></div>
       <div class="faq-item"><button class="faq-q">Do large files pass through the API server?</button><div class="faq-a"><p>No. Bytes stream directly to object storage over presigned URLs — the control plane only coordinates the session. Downloads work the same way and are verified against the oid before the file is written.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Can I point the SDKs at a self-hosted Hub?</button><div class="faq-a"><p>Yes. Set <code>CAVS_API</code> to your Hub's base URL (default <code>https://api.cavs.dev</code>). Everything else — auth, endpoints, the <code>cavs://</code> URI scheme — is identical.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I point the SDKs at a self-hosted Hub?</button><div class="faq-a"><p>Yes. Set <code>CAVS_API</code> to your Hub's base URL (default <code>https://cavsnode.com</code>). Everything else — auth, endpoints, the <code>cavs://</code> URI scheme — is identical.</p></div></div>
       <div class="faq-item"><button class="faq-q">Are runs &amp; lineage available today?</button><div class="faq-a"><p>The SDK surfaces are designed against the canonical contract. Server-side runs, lineage, <code>cavs://</code> resolve and the service-account management API are rolling out; core upload/download, versioning and dedup work today.</p></div></div>
     </div>
   </div>

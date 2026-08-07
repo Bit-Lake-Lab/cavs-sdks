@@ -24,8 +24,16 @@ import { LineageResource } from "./resources/lineage.js";
 import { UsageResource } from "./resources/usage.js";
 import { ServiceAccountsResource } from "./resources/serviceAccounts.js";
 
-/** The default control-plane base URL. */
-export const DEFAULT_API = "https://api.cavs.dev";
+/**
+ * The default control-plane base URL.
+ *
+ * The Hub is served from the main domain, not an `api.` subdomain: nginx proxies
+ * `/api/` to the control plane, so `https://cavsnode.com/api/v1/…` is the API. This
+ * used to default to `api.cavs.dev`, a hostname that has never had a DNS record —
+ * anyone following the README without exporting `CAVS_API` got a name-resolution
+ * failure rather than a usable client.
+ */
+export const DEFAULT_API = "https://cavsnode.com";
 
 export interface CAVSOptions {
   /** Auth token. Falls back to `$CAVS_TOKEN`. */
