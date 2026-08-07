@@ -48,3 +48,29 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public
+
+  npm-dedup:
+    name: Publish Dedup SDK to npm
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dedup/sdk
+    # Its own job rather than a second step in `npm`: the two packages version and
+    # fail independently, and a broken dedup build should not stop the control-plane
+    # SDK from shipping. @cavsnode/dedup-sdk had never been published at all — its
+    # README documented an `npm install` that could not work.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - run: npm run build
+      # The package is what customers get; publishing one that fails its own tests
+      # is worse than publishing late.
+      - run: npm test
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

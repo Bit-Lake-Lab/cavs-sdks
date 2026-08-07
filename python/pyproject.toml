@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cavs"
-version = "0.1.0"
+version = "0.2.0"
 description = "Official Python SDK for CAVS Hub — the deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines."
 readme = "README.md"
 requires-python = ">=3.9"

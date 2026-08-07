@@ -46,4 +46,4 @@ export type {
 export * from "./types.js";
 
 /** The package version, reported in `X-CAVS-Client`. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
