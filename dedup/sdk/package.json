@@ -1,6 +1,6 @@
 {
   "name": "@cavsnode/dedup-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official TypeScript SDK for the CAVS Deduplication Service — content-defined chunking, tenant-scoped deduplication and versioned objects over your own object storage.",
   "type": "module",
   "license": "Apache-2.0",
