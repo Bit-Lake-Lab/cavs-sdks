@@ -1,6 +1,6 @@
 # CAVS SDKs — documentation
 
-Official client SDKs and integrations for [CAVS Hub](https://github.com/orelvis15/cavs-hub).
+Official client SDKs and integrations for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub).
 
 ## Start here
 

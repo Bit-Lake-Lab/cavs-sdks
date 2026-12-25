@@ -8,10 +8,10 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://github.com/orelvis15/cavs-sdks/tree/main/typescript",
+  "homepage": "https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/typescript",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/orelvis15/cavs-sdks.git",
+    "url": "git+https://github.com/Bit-Lake-Lab/cavs-sdks.git",
     "directory": "typescript"
   },
   "engines": {

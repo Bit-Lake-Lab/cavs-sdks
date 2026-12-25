@@ -13,7 +13,7 @@ Upload an artifact to CAVS Hub from a GitHub Actions workflow. Built on
 No install step — reference the action:
 
 ```yaml
-uses: orelvis15/cavs-sdks/integrations/github-action@v1
+uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
 ```
 
 ## 3. Authentication
@@ -29,7 +29,7 @@ env:
 ## 4. First upload
 
 ```yaml
-- uses: orelvis15/cavs-sdks/integrations/github-action@v1
+- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
   id: cavs
   with:
     path: ./output/model
@@ -62,7 +62,7 @@ you need rich metadata. The Hub records the git ref via telemetry.
 ## 9. CI example with outputs
 
 ```yaml
-- uses: orelvis15/cavs-sdks/integrations/github-action@v1
+- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
   id: cavs
   with: { path: ./out, project: vision-models, name: classifier, kind: model, version: ${{ github.sha }} }
   env: { CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }} }
@@ -111,7 +111,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./build.sh
-      - uses: orelvis15/cavs-sdks/integrations/github-action@v1
+      - uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
         id: cavs
         with:
           path: ./dist

@@ -2,7 +2,7 @@
 
 # CAVS SDKs
 
-**Official client SDKs and integrations for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the deduplicating artifact store for AI, CI/CD and build pipelines.**
+**Official client SDKs and integrations for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) — the deduplicating artifact store for AI, CI/CD and build pipelines.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](python/)
@@ -80,7 +80,7 @@ console.log(artifact.reference);
 
 ```yaml
 - name: Upload model to CAVS
-  uses: orelvis15/cavs-sdks/integrations/github-action@v1
+  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
   with:
     path: ./output/model
     project: vision-models

@@ -1,6 +1,6 @@
 # @cavsnode/cavs-sdk
 
-Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/orelvis15/cavs-hub) — the
+Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) — the
 deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines.
 
 It talks to the same canonical `/api/v1` API the CLI uses (see
