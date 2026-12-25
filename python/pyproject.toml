@@ -36,9 +36,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/orelvis15/cavs-sdks"
-Contract = "https://github.com/orelvis15/cavs-sdks/blob/main/CONTRACT.md"
-Source = "https://github.com/orelvis15/cavs-sdks/tree/main/python"
+Homepage = "https://github.com/Bit-Lake-Lab/cavs-sdks"
+Contract = "https://github.com/Bit-Lake-Lab/cavs-sdks/blob/main/CONTRACT.md"
+Source = "https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/python"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cavs"]

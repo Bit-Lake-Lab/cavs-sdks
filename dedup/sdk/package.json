@@ -8,10 +8,10 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://github.com/orelvis15/cavs-sdks/tree/main/dedup/sdk",
+  "homepage": "https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/dedup/sdk",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/orelvis15/cavs-sdks.git",
+    "url": "git+https://github.com/Bit-Lake-Lab/cavs-sdks.git",
     "directory": "dedup/sdk"
   },
   "engines": {

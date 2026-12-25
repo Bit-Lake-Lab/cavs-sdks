@@ -2,7 +2,7 @@
 
 Thanks for your interest in improving the CAVS SDKs! This repository is a
 **monorepo** of the official client SDKs and integrations for
-[CAVS Hub](https://github.com/orelvis15/cavs-hub). This guide explains how to set
+[CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub). This guide explains how to set
 up, make a change, and open a pull request.
 
 ## Ground rules

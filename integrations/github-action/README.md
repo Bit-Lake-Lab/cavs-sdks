@@ -1,6 +1,6 @@
 # CAVS — Upload Artifact (GitHub Action)
 
-Upload a file or directory to [CAVS Hub](https://github.com/orelvis15/cavs-hub) as a
+Upload a file or directory to [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) as a
 versioned, deduplicated, content-addressed artifact — straight from a workflow.
 Built on [`@cavsnode/cavs-sdk`](../../typescript).
 
@@ -8,7 +8,7 @@ Built on [`@cavsnode/cavs-sdk`](../../typescript).
 
 ```yaml
 - name: Upload model to CAVS
-  uses: orelvis15/cavs-sdks/integrations/github-action@v1
+  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
   id: cavs
   with:
     path: ./output/model
