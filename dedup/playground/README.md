@@ -23,8 +23,9 @@ there, and starts the dev server on <http://localhost:3000>.
 PORT=4000 ./run.sh
 ```
 
-Then fill in `.env.local`: you need a service-account token (`cavs_sk_…`) from the
-CAVS dashboard and the id of an organization entitled to use dedup. Until you do, the
+Then fill in `.env.local`: an access token (`cavs_pat_…`, `cavs_ci_…` or `cavs_repo_…`) with
+`dedup:read` and `dedup:write` (add `dedup:admin` for the GC, key-rotation and export screens), and
+`CAVS_ORG`, the slug or id of an organization entitled to dedup. Requires Node 18+. Until you do, the
 app starts and shows a setup screen rather than failing.
 
 <details>

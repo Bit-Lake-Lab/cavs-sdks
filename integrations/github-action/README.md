@@ -1,14 +1,18 @@
 # CAVS — Upload Artifact (GitHub Action)
 
-Upload a file or directory to [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) as a
+Upload a file or directory to **CAVS Hub** as a
 versioned, deduplicated, content-addressed artifact — straight from a workflow.
 Built on [`@bitlakelab/cav-hub`](../../typescript).
+
+**You need** a CAVS Hub account, a CI token (`cavs_ci_…`) with `repo:write` stored as a
+repository or organization secret, and the `project` (repository) already created on the Hub:
+a `repo:write` token cannot create repositories.
 
 ## Usage
 
 ```yaml
 - name: Upload model to CAVS
-  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
   id: cavs
   with:
     path: ./output/model
@@ -17,7 +21,7 @@ Built on [`@bitlakelab/cav-hub`](../../typescript).
     kind: model
     version: ${{ github.sha }}
   env:
-    CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}   # a cavs_sk_… service-account key
+    CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}   # a cavs_ci_… token with repo:write
     # CAVS_API: https://cavsnode.com        # optional; or use the `api` input
 
 - name: Show dedup savings

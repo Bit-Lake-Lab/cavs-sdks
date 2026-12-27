@@ -21,7 +21,16 @@ The dedup service is mounted on the Hub at `/api/v1/dedup`. Both the SDK and the
 console reach the same handlers, so what a customer's script sees and what the console
 shows cannot drift apart.
 
-## Getting started
+## Install
+
+```bash
+npm install @bitlakelab/cav-dedup      # Node 18+
+```
+
+You need a CAVS Hub with the dedup service, an organization entitled to it, and an access token
+with `dedup:*` scopes; see [`sdk/README.md`](sdk/README.md#authentication).
+
+## Working on this directory
 
 ```bash
 cd sdk && npm ci && npm run build
@@ -29,3 +38,7 @@ cd ../playground && npm ci && cp .env.example .env.local && npm run dev
 ```
 
 See each directory's README for details.
+
+## License
+
+Apache 2.0, see [`../LICENSE`](../LICENSE).

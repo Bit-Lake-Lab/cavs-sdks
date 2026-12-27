@@ -1,6 +1,6 @@
 # @bitlakelab/cav-hub
 
-Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) — the
+Official **TypeScript / JavaScript SDK** for **CAVS Hub** — the
 deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines.
 
 It talks to the same canonical `/api/v1` API the CLI uses (see
@@ -19,7 +19,7 @@ npm install @bitlakelab/cav-hub
 ## Authentication
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...          # a service-account key from the dashboard
+export CAVS_TOKEN=cavs_ci_...          # a CI token with repo:write (Organization settings → Tokens)
 export CAVS_API=https://cavsnode.com   # or your self-hosted Hub
 ```
 
@@ -51,9 +51,9 @@ await client.artifacts.download(artifact.reference, { dest: "./restored" });
 ## What's included
 
 - `client.artifacts` — `upload`, `download`, `get`, `versions`, `list`
-- `client.runs` — create/update pipeline runs and record lineage
 - `client.lineage`, `client.snapshots`, `client.releases`, `client.usage`
-- `client.serviceAccounts` — manage service accounts and API keys
+- `client.runs` and `client.serviceAccounts` follow [`../CONTRACT.md`](../CONTRACT.md), but the Hub
+  does not serve those endpoints yet: calls answer `404` until it does
 - Typed errors: `CAVSError`, `AuthenticationError`, `AuthorizationError`,
   `NotFoundError`, `ConflictError`, `RateLimitError`, `QuotaExceededError`,
   `ChecksumError`, `UploadError`, `DownloadError`, `TemporaryServiceError`
@@ -66,7 +66,7 @@ backoff, honouring `Retry-After`. Pass an `AbortSignal` to cancel any call:
 
 ```ts
 const ac = new AbortController();
-const p = client.artifacts.upload({ /* … */, signal: ac.signal });
+const p = client.artifacts.upload({ ...uploadOptions, signal: ac.signal });
 ac.abort();
 ```
 

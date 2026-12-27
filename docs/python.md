@@ -11,7 +11,8 @@ The official Python client for CAVS Hub. This guide follows the standard
 
 - Python **3.9+**.
 - A CAVS Hub endpoint (`https://cavsnode.com` or self-hosted) and a
-  service-account key (`cavs_sk_…`).
+  access token (`cavs_ci_…` with `repo:write`; see
+  [authentication.md](authentication.md)).
 
 ## 2. Installation
 
@@ -22,16 +23,16 @@ pip install cav-hub
 ## 3. Authentication
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...
+export CAVS_TOKEN=cavs_ci_...
 export CAVS_API=https://cavsnode.com
 ```
 
 ```python
 from cav_hub import CAVS
-client = CAVS.from_env()          # or CAVS(token="cavs_sk_...", api="...", org="acme")
+client = CAVS.from_env()          # or CAVS(token="cavs_ci_...", api="...", org="acme")
 ```
 
-See [authentication.md](authentication.md) for scopes and service accounts.
+See [authentication.md](authentication.md) for token kinds and scopes.
 
 ## 4. First upload
 
@@ -135,6 +136,8 @@ Coming from ad-hoc `requests` calls or the CLI's HTTP surface: replace them with
 `client.artifacts.upload/download`; the wire contract is identical.
 
 ## 16. Full example (train → upload → run → lineage)
+
+> The Hub does not serve the runs API yet: until it does, these `runs` calls answer `404`.
 
 ```python
 from cav_hub import CAVS

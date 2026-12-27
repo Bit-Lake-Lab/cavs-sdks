@@ -4,11 +4,11 @@
 > `cav-hub`, imported as `cav_hub`; the API is the same. The last `cavs` release only installs
 > `cav-hub` and keeps `import cavs` working with a `DeprecationWarning`.
 
-Official Python client for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub), the
+Official Python client for **CAVS Hub**, the
 content-addressed, deduplicating artifact store for AI, CI/CD and build pipelines.
 It speaks the same canonical API the CLI uses — one API, one permission model, one
-data plane. The wire behaviour is defined in [`../CONTRACT.md`](../CONTRACT.md) and
-pinned by the shared vectors in [`../spec/contract/`](../spec/contract/).
+data plane. The wire behaviour is defined in [`CONTRACT.md`](https://github.com/Bit-Lake-Lab/cavs-sdks/blob/main/CONTRACT.md) and
+pinned by the shared vectors in [`spec/contract/`](https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/spec/contract).
 
 - Requires **Python 3.9+**.
 - Only runtime dependency: [`httpx`](https://www.python-httpx.org/).
@@ -49,6 +49,8 @@ client.artifacts.download(artifact.reference, dest="./restored")
 
 Track training runs and lineage:
 
+> The Hub does not serve the runs API yet: until it does, these `runs` calls answer `404`.
+
 ```python
 run = client.runs.create(project="vision-models", name="nightly", system="mlflow")
 client.runs.update("vision-models", run.id, status="completed")
@@ -56,11 +58,13 @@ client.runs.update("vision-models", run.id, status="completed")
 
 ## Authentication
 
-Create a **service account** in the CAVS dashboard and export its key. Tokens are
-resolved in this order: an explicit `token=` argument, then `$CAVS_TOKEN`.
+Create an access token in the CAVS dashboard (**Organization settings → Tokens**). For CI and
+scripts use a CI token (`cavs_ci_…`) with the `repo:write` scope (`repo:read` is enough to
+download); a personal token (`cavs_pat_…`) acts as you. Tokens are resolved in this order: an explicit `token=`
+argument, then `$CAVS_TOKEN`.
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...
+export CAVS_TOKEN=cavs_ci_...
 export CAVS_API=https://cavsnode.com        # default; use http://localhost:8080 for dev
 ```
 
@@ -68,7 +72,7 @@ Other environment variables:
 
 | Variable | Purpose |
 |---|---|
-| `CAVS_TOKEN` | Auth token (`cavs_sk_…`, `cavs_pat_…`, …) |
+| `CAVS_TOKEN` | Access token (`cavs_ci_…`, `cavs_pat_…` or `cavs_repo_…`) |
 | `CAVS_API` | Base URL (default `https://cavsnode.com`) |
 | `CAVS_ORG` | Default organization slug |
 | `CAVS_CA_BUNDLE` | Path to a custom CA bundle for TLS verification |
@@ -76,7 +80,7 @@ Other environment variables:
 Or construct explicitly:
 
 ```python
-client = CAVS(token="cavs_sk_...", api="https://cavsnode.com", org="acme-ai")
+client = CAVS(token="cavs_ci_...", api="https://cavsnode.com", org="acme-ai")
 ```
 
 ### `project` and `org` resolution
@@ -89,10 +93,10 @@ verbatim as a repository id. The org comes from an explicit argument, then
 
 ## Security
 
-Following [`../CONTRACT.md`](../CONTRACT.md) §2, this SDK:
+Following [`CONTRACT.md`](https://github.com/Bit-Lake-Lab/cavs-sdks/blob/main/CONTRACT.md) §2, this SDK:
 
 - **never** prints the token in `repr`, exceptions, or logs — it is redacted to
-  e.g. `cavs_sk_…abcd`;
+  e.g. `cavs_ci_…abcd`;
 - never logs presigned URLs or full request headers;
 - verifies TLS and honours `CAVS_CA_BUNDLE`; caps redirects at 5;
 - always sets connect + read timeouts;
@@ -143,7 +147,7 @@ format_uri(p)                    # round-trips to the canonical form
 
 ## Errors
 
-All exceptions derive from `cavs.CAVSError`. The HTTP → exception mapping follows
+All exceptions derive from `cav_hub.CAVSError`. The HTTP → exception mapping follows
 CONTRACT §8:
 
 | HTTP | Exception |
@@ -175,13 +179,13 @@ except RateLimitError as e:
 cd python
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-ruff check . && mypy src && pytest --cov=cavs --cov-fail-under=90
+ruff check . && mypy src && pytest   # pyproject sets --cov=cav_hub --cov-fail-under=90
 ```
 
 Tests mock httpx with [`respx`](https://lundberg.github.io/respx/) — no network is
-used. See [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and the docs in
-[`../docs/`](../docs/).
+used. See [`CONTRIBUTING.md`](https://github.com/Bit-Lake-Lab/cavs-sdks/blob/main/CONTRIBUTING.md) and the docs in
+[`docs/`](https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/docs).
 
 ## License
 
-Apache 2.0 — see [`../LICENSE`](../LICENSE).
+Apache 2.0 — see [`LICENSE`](https://github.com/Bit-Lake-Lab/cavs-sdks/blob/main/LICENSE).

@@ -6,14 +6,15 @@ Upload an artifact to CAVS Hub from a GitHub Actions workflow. Built on
 ## 1. Requirements
 
 - A GitHub repository with Actions enabled.
-- A CAVS service-account key stored as a repo/org secret (`CAVS_TOKEN`).
+- A CAVS CI token (`cavs_ci_…`) with `repo:write`, stored as a repo/org secret (`CAVS_TOKEN`).
+- The `project` (repository) already created on the Hub.
 
 ## 2. Installation
 
 No install step — reference the action:
 
 ```yaml
-uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
 ```
 
 ## 3. Authentication
@@ -29,7 +30,7 @@ env:
 ## 4. First upload
 
 ```yaml
-- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
   id: cavs
   with:
     path: ./output/model
@@ -62,7 +63,7 @@ you need rich metadata. The Hub records the git ref via telemetry.
 ## 9. CI example with outputs
 
 ```yaml
-- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+- uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
   id: cavs
   with: { path: ./out, project: vision-models, name: classifier, kind: model, version: ${{ github.sha }} }
   env: { CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }} }
@@ -88,7 +89,7 @@ clear `::error::` message (no token is printed).
 
 ## 13. Compatibility
 
-Runs on the `node20` action runtime. Pin to a major tag (`@v1`).
+Runs on the `node20` action runtime. Pin to a release tag (`@v0.4.0`).
 
 ## 14. Uninstall
 
@@ -111,7 +112,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./build.sh
-      - uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+      - uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
         id: cavs
         with:
           path: ./dist
