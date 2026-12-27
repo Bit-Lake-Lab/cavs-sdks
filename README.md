@@ -2,7 +2,7 @@
 
 # CAVS SDKs
 
-**Official client SDKs and integrations for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) — the deduplicating artifact store for AI, CI/CD and build pipelines.**
+**Official client SDKs and integrations for **CAVS Hub** — the deduplicating artifact store for AI, CI/CD and build pipelines.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](python/)
@@ -16,6 +16,12 @@ your pipelines talk to the **same canonical API** the CLI uses, so a Python
 training job, a GitHub Actions release, and (soon) an MLflow run all share one
 API, one permission model, one data plane and one set of metrics.
 
+Built on the open-source [CAVS](https://bitlakelab.com/cavs) core
+([source](https://github.com/Bit-Lake-Lab/cavs)).
+
+**You need** an account on a CAVS Hub (the hosted service or your own deployment) and an
+access token; see [Authentication](#authentication).
+
 > One API. Many ecosystems. See [`CONTRACT.md`](CONTRACT.md) for the exact wire
 > contract every SDK implements, and the [architecture doc](docs/ARCHITECTURE.md)
 > for how it fits together.
@@ -26,8 +32,10 @@ API, one permission model, one data plane and one set of metrics.
 |---|---|---|---|
 | `cav-hub` | Python 3.9+ | 🟢 in this repo | [`python/`](python/) |
 | `@bitlakelab/cav-hub` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
+| `@bitlakelab/cav-dedup` | TypeScript / Node 18+ | 🟢 in this repo | [`dedup/sdk/`](dedup/sdk/) |
 | `cavs upload-artifact` | GitHub Action | 🟢 in this repo | [`integrations/github-action/`](integrations/github-action/) |
-| `mlflow-cavs`, `cavs-kfp`, Airflow provider, `cavs-go`, `CAVS.SDK`, Unity/Unreal | — | 🗺️ [roadmap](docs/ROADMAP.md) | — |
+| `cavs` (PyPI) | Python | ⚠️ deprecated, installs `cav-hub` | [`python-compat/`](python-compat/) |
+| MLflow, Kubeflow Pipelines and Airflow integrations; Go and .NET SDKs; Unity/Unreal | — | 🗺️ [roadmap](docs/ROADMAP.md) | — |
 
 ## Quick start
 
@@ -80,7 +88,7 @@ console.log(artifact.reference);
 
 ```yaml
 - name: Upload model to CAVS
-  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v1
+  uses: Bit-Lake-Lab/cavs-sdks/integrations/github-action@v0.4.0
   with:
     path: ./output/model
     project: vision-models
@@ -93,10 +101,12 @@ console.log(artifact.reference);
 
 ## Authentication
 
-Create a **service account** in the CAVS dashboard and export its key:
+Create an access token in the CAVS dashboard (**Organization settings → Tokens**). For CI and
+scripts use a CI token (`cavs_ci_…`) with the `repo:write` scope (`repo:read` is enough to
+download); a personal token (`cavs_pat_…`) acts as you.
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...
+export CAVS_TOKEN=cavs_ci_...
 export CAVS_API=https://cavsnode.com        # or your self-hosted Hub
 ```
 

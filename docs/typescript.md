@@ -6,7 +6,8 @@ standard 17-point structure.
 ## 1. Requirements
 
 - Node **18+** (global `fetch`, Web Streams, `node:crypto`).
-- A CAVS Hub endpoint and a service-account key (`cavs_sk_…`).
+- A CAVS Hub endpoint and an access token (`cavs_ci_…` with `repo:write`; see
+  [authentication.md](authentication.md)).
 
 ## 2. Installation
 
@@ -19,13 +20,13 @@ Ships ESM + CJS with type declarations.
 ## 3. Authentication
 
 ```bash
-export CAVS_TOKEN=cavs_sk_...
+export CAVS_TOKEN=cavs_ci_...
 export CAVS_API=https://cavsnode.com
 ```
 
 ```ts
 import { CAVS } from "@bitlakelab/cav-hub";
-const client = CAVS.fromEnv();     // or new CAVS({ token: "cavs_sk_...", api, org })
+const client = CAVS.fromEnv();     // or new CAVS({ token: "cavs_ci_...", api, org })
 ```
 
 ## 4. First upload
@@ -115,6 +116,8 @@ From hand-rolled `fetch` calls: swap them for `client.artifacts.*`. An injectabl
 `fetch` option makes the client easy to mock in your own tests.
 
 ## 16. Full example
+
+> The Hub does not serve the runs API yet: until it does, these `runs` calls answer `404`.
 
 ```ts
 import { CAVS } from "@bitlakelab/cav-hub";

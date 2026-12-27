@@ -43,7 +43,7 @@ settings → Tokens**. Tokens start with `cavs_pat_`, `cavs_ci_` or `cavs_repo_`
 |---|---|
 | `dedup:read` | `objects.get`/`head`/`exists`/`list`/`listVersions`, `domains.get`/`usage`/`listNamespaces`/`listPacks`/`listIndexes`/`listGCRuns`/`listExports`, `organizations.entitlement`/`usage`/`listDomains`, `namespaces.get` |
 | `dedup:write` | Everything above, plus `objects.put`/`delete`, `batchCheck` and the proof endpoints |
-| `dedup:admin` | Everything above, plus `domains.update`/`delete`/`createNamespace`, `namespaces.update`/`delete`, `publishIndex`, `startGC`, `rotateKeys`, `listKeys`, the credential endpoints and `createExport` |
+| `dedup:admin` | Everything above, plus `organizations.createDomain`, `domains.update`/`delete`/`createNamespace`, `namespaces.update`/`delete`, `publishIndex`, `startGC`, `rotateKeys`, `listKeys`, the credential endpoints and `createExport` |
 
 Most applications want `dedup:write` and nothing else. `dedup:admin` can delete
 bytes and spend money; give it to the automation that runs collections, not to the
@@ -69,7 +69,12 @@ reach the one bucket it writes to, not everything your organization has stored.
 
 ## Quick start
 
+This example creates a domain and a namespace, which needs a `dedup:admin` token and an
+organization with the dedup service on its plan (`organizations.entitlement(org)`). An app that
+writes into an existing namespace needs only `dedup:write`.
+
 ```ts
+import { readFile } from "node:fs/promises";
 import { CAVSDedup } from "@bitlakelab/cav-dedup";
 
 const cavs = CAVSDedup.fromEnv();
@@ -86,11 +91,12 @@ const ns = await cavs.domains.createNamespace(domain.id, {
   versioning: true,
 });
 
+const bytes = await readFile("./resnet50.bin");
 const result = await cavs.objects.put({
   namespaceId: ns.id,
   key: "models/resnet50.bin",
-  body: fileStream,          // string | Uint8Array | ArrayBuffer | Blob | ReadableStream
-  size: fileSize,
+  body: bytes,               // string | Uint8Array | ArrayBuffer | Blob | ReadableStream
+  size: bytes.byteLength,
   contentType: "application/octet-stream",
   metadata: { framework: "pytorch" },
 });
@@ -111,6 +117,10 @@ sent, and none were stored.
 ## Reading
 
 ```ts
+import { createWriteStream } from "node:fs";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
 const object = await cavs.objects.get({ namespaceId: ns.id, key: "models/resnet50.bin" });
 
 object.size;               // bytes this response carries
@@ -118,7 +128,7 @@ object.readAmplification;  // backend bytes fetched per byte served
 object.packsTouched;       // distinct packs this read had to open
 
 // The body is a ReadableStream, still streaming. Consume it once.
-await pipeline(object.body, createWriteStream("./resnet50.bin"));
+await pipeline(Readable.fromWeb(object.body), createWriteStream("./resnet50.bin"));
 ```
 
 `readAmplification` is the honest cost of the restore. Above ~2 the profile is

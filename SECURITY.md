@@ -29,7 +29,7 @@ unless you prefer to remain anonymous.
 
 ## Scope
 
-These SDKs handle credentials (`cavs_sk_…` service-account keys, `cavs_pat_…`
+These SDKs handle credentials (`cavs_ci_…` and `cavs_repo_…` machine tokens, `cavs_pat_…`
 personal tokens) and stream artifacts to and from object storage over presigned
 URLs. Of particular interest:
 

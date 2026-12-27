@@ -1,11 +1,11 @@
 # CAVS SDKs — documentation
 
-Official client SDKs and integrations for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub).
+Official client SDKs and integrations for **CAVS Hub**.
 
 ## Start here
 
 - [Architecture](ARCHITECTURE.md) — how the SDKs relate to the Hub and the CLI.
-- [Authentication](authentication.md) — service accounts, `cavs_sk_` keys, scopes, security.
+- [Authentication](authentication.md) — access tokens (`cavs_ci_`, `cavs_pat_`, `cavs_repo_`), scopes, security.
 - [`../CONTRACT.md`](../CONTRACT.md) — the canonical API every SDK implements.
 
 ## Per-SDK guides
