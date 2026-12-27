@@ -32,16 +32,21 @@ Token forms (all opaque to the client; only the prefix is meaningful):
 
 | Prefix | Meaning | Typical use |
 |---|---|---|
-| `cavs_pat_` | Personal access token (acts as a user) | interactive / CLI |
-| `cavs_sk_` | Service-account API key (no user) | pipelines / CI / SDKs |
-| `cavs_ci_`, `cavs_repo_` | legacy machine tokens | still accepted |
+| `cavs_pat_` | Personal access token (acts as a user: their role ∩ its scopes) | interactive / CLI |
+| `cavs_ci_` | CI token (no user: authorized by its scopes alone) | pipelines / CI / SDKs |
+| `cavs_repo_` | Repository token (bound to one repository) | a job on a single repository |
+| `cavs_sk_` | Service-account key — **planned**: the Hub does not issue these yet | pipelines / CI / SDKs |
+
+Scopes the Hub grants today: `repo:read`, `repo:write`, `repo:admin`, `org:read`, `usage:read`,
+`dedup:read`, `dedup:write`, `dedup:admin`. SDKs still recognise `cavs_sk_` so they redact it once
+it exists.
 
 Resolution order for the token, in every SDK:
 `explicit argument` → `$CAVS_TOKEN` → SDK config file (if the SDK has one).
 
 **Security (mandatory in every SDK):**
 - Never print the token in `repr`/`toString`, exceptions, or logs (redact to
-  e.g. `cavs_sk_…abcd`).
+  e.g. `cavs_ci_…abcd`).
 - Never log full request headers or presigned URLs.
 - Validate TLS; honour a custom CA bundle via `CAVS_CA_BUNDLE`.
 - Always set connect + read timeouts; cap redirects (≤5).
@@ -60,9 +65,9 @@ Resolution order for the token, in every SDK:
 
 ## 4. Resources & endpoints
 
-`{org}` = organization slug, `{repo}` = repository id. `→ (new)` marks endpoints
-delivered by the `cavshub` "canonical-api-sdk-ready" work; everything else exists
-today.
+`{org}` = organization slug, `{repo}` = repository id. `→ (planned)` marks endpoints
+the SDKs implement but the Hub does not serve yet (calls answer `404`); everything else
+exists today.
 
 ### Identity / discovery
 ```
@@ -72,7 +77,7 @@ GET  /api/v1/repositories/{repo}/connect
 GET  /api/v1/search?q=
 GET  /api/v1/organizations/{org}/artifacts?limit=&type=&q=
 GET  /api/v1/organizations/{org}/usage
-GET  /api/v1/resolve?uri=cavs://…              → (new)
+GET  /api/v1/resolve?uri=cavs://…              → (planned)
 ```
 
 ### Artifacts / versions
@@ -102,18 +107,22 @@ GET  /api/v1/repositories/{repo}/releases
 GET  /api/v1/repositories/{repo}/releases/{tag}
 ```
 
-### Runs & lineage → (new)
+### Lineage
+```
+GET   /api/v1/repositories/{repo}/graph
+POST  /api/v1/repositories/{repo}/graph/edges
+```
+
+### Runs → (planned)
 ```
 POST  /api/v1/repositories/{repo}/runs
 GET   /api/v1/repositories/{repo}/runs
 GET   /api/v1/repositories/{repo}/runs/{run}
 PATCH /api/v1/repositories/{repo}/runs/{run}
 POST  /api/v1/repositories/{repo}/runs/{run}/artifacts
-GET   /api/v1/repositories/{repo}/graph
-POST  /api/v1/repositories/{repo}/graph/edges
 ```
 
-### Service accounts (org admin) → (new)
+### Service accounts (org admin) → (planned)
 ```
 GET    /api/v1/organizations/{org}/service-accounts
 POST   /api/v1/organizations/{org}/service-accounts

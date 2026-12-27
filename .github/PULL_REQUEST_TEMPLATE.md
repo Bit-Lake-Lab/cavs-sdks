@@ -6,7 +6,7 @@
 
 ## Affected SDK(s)
 
-<!-- python / typescript / github-action / spec / docs / landing -->
+<!-- python / typescript / github-action / dedup / spec / docs -->
 
 ## How it was tested
 
