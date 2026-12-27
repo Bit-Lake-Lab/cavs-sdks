@@ -25,7 +25,7 @@ API, one permission model, one data plane and one set of metrics.
 | Package | Language | Status | Path |
 |---|---|---|---|
 | `cavs` | Python 3.9+ | 🟢 in this repo | [`python/`](python/) |
-| `@cavsnode/cavs-sdk` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
+| `@bitlakelab/cavs-hub` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
 | `cavs upload-artifact` | GitHub Action | 🟢 in this repo | [`integrations/github-action/`](integrations/github-action/) |
 | `mlflow-cavs`, `cavs-kfp`, Airflow provider, `cavs-go`, `CAVS.SDK`, Unity/Unreal | — | 🗺️ [roadmap](docs/ROADMAP.md) | — |
 
@@ -58,11 +58,11 @@ client.artifacts.download(artifact.reference, dest="./restored")
 ### TypeScript
 
 ```bash
-npm install @cavsnode/cavs-sdk
+npm install @bitlakelab/cavs-hub
 ```
 
 ```ts
-import { CAVS } from "@cavsnode/cavs-sdk";
+import { CAVS } from "@bitlakelab/cavs-hub";
 
 const client = CAVS.fromEnv();
 
@@ -108,7 +108,7 @@ Never commit tokens. SDKs redact them from logs and errors. See
 - [`docs/`](docs/) — per-SDK and per-integration guides (install → first upload →
   first download → metadata → CI example → errors → migration).
 - [`CONTRACT.md`](CONTRACT.md) — the canonical API contract.
-- [Landing site](https://orelvis15.github.io/cavs-sdks/) — overview and integration walkthroughs.
+- [Landing site](https://bit-lake-lab.github.io/cavs-sdks/) — overview and integration walkthroughs.
 
 ## Development & testing
 

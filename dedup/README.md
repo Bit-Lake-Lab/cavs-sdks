@@ -7,10 +7,10 @@ packs, indexes and versions that make that reversible.
 
 | | |
 |---|---|
-| [`sdk/`](./sdk) | `@cavsnode/dedup-sdk` — the TypeScript SDK. Control plane *and* data plane. |
+| [`sdk/`](./sdk) | `@bitlakelab/dedup-sdk` — the TypeScript SDK. Control plane *and* data plane. |
 | [`playground/`](./playground) | A Next.js client built on the SDK, for exercising the service end to end. |
 
-This is separate from [`../typescript`](../typescript) (`@cavsnode/cavs-sdk`), which
+This is separate from [`../typescript`](../typescript) (`@bitlakelab/cavs-hub`), which
 talks to CAVS Hub's artifact API. Different service, different endpoints: Hub deals in
 named artifact versions, dedup deals in domains, namespaces and object keys — and
 unlike the artifact API, it can delete.

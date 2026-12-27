@@ -26,7 +26,7 @@ import type {
   KeyGeneration,
   Namespace,
   Pack,
-} from "@cavsnode/dedup-sdk";
+} from "@bitlakelab/dedup-sdk";
 
 export const dynamic = "force-dynamic";
 

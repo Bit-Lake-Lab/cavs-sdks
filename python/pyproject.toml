@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cavs"
-version = "0.2.0"
+version = "0.3.0"
 description = "Official Python SDK for CAVS Hub — the deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
-authors = [{ name = "CAVS" }]
+authors = [{ name = "Bit Lake Lab", email = "admin@bitlakelab.com" }]
 keywords = ["cavs", "artifacts", "mlops", "deduplication", "content-addressed"]
 classifiers = [
     "Development Status :: 4 - Beta",
