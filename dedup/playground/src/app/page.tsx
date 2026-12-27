@@ -5,7 +5,7 @@ import { ActionForm, Field, Select } from "@/components/forms";
 import { Badge, Empty, ErrorNote, Note, Panel, Stat, StatGrid, Table, Td } from "@/components/ui";
 import { dedup, describeError, isConfigured, orgId } from "@/lib/dedup";
 import { bytes, count, dateTime, percent, ratio } from "@/lib/format";
-import type { ChunkerProfile, Domain, Entitlement, OrgUsage } from "@cavsnode/dedup-sdk";
+import type { ChunkerProfile, Domain, Entitlement, OrgUsage } from "@bitlakelab/dedup-sdk";
 
 export const dynamic = "force-dynamic";
 

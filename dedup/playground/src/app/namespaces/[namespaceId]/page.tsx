@@ -6,7 +6,7 @@ import { Uploader } from "@/components/uploader";
 import { Badge, Crumbs, Empty, ErrorNote, Note, Panel, Stat, StatGrid, Table, Td } from "@/components/ui";
 import { dedup, describeError } from "@/lib/dedup";
 import { bytes, count, dateTime } from "@/lib/format";
-import type { ListObjectsResult, ListVersionsResult, NamespaceDetail } from "@cavsnode/dedup-sdk";
+import type { ListObjectsResult, ListVersionsResult, NamespaceDetail } from "@bitlakelab/dedup-sdk";
 
 export const dynamic = "force-dynamic";
 

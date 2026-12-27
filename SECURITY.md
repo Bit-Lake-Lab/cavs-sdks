@@ -17,7 +17,7 @@ each SDK and to `main`.
 Report privately using GitHub's private vulnerability reporting:
 <https://github.com/Bit-Lake-Lab/cavs-sdks/security/advisories/new>
 
-Or email **orelvis15@gmail.com** with:
+Or email **admin@bitlakelab.com** with:
 
 - a description of the issue and its impact,
 - steps to reproduce (a minimal proof of concept if possible),

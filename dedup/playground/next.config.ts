@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // The SDK is consumed from source in this repo, so it is transpiled with the app.
-  transpilePackages: ["@cavsnode/dedup-sdk"],
+  transpilePackages: ["@bitlakelab/dedup-sdk"],
   experimental: {
     serverActions: {
       // Uploads do NOT go through a server action — they stream to a route handler —
