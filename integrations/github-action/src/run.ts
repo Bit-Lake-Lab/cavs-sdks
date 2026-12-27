@@ -1,5 +1,5 @@
 /**
- * Core action logic, decoupled from `@actions/core` and `@bitlakelab/cavs-hub` so it can be
+ * Core action logic, decoupled from `@actions/core` and `@bitlakelab/cav-hub` so it can be
  * unit-tested with fakes. `index.ts` wires in the real implementations.
  */
 
@@ -11,7 +11,7 @@ export interface CoreLike {
   info(message: string): void;
 }
 
-/** The result shape returned by `client.artifacts.upload` (from `@bitlakelab/cavs-hub`). */
+/** The result shape returned by `client.artifacts.upload` (from `@bitlakelab/cav-hub`). */
 export interface UploadResultLike {
   artifactId?: string;
   reference?: string;

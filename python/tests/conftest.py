@@ -10,8 +10,8 @@ from typing import Any, Callable
 import httpx
 import pytest
 
-from cavs._http import RetryConfig, Transport
-from cavs.client import CAVS
+from cav_hub._http import RetryConfig, Transport
+from cav_hub.client import CAVS
 
 TEST_TOKEN = "cavs_sk_TESTSECRETMIDDLE1234"
 API = "https://hub.test"

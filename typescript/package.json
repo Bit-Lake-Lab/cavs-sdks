@@ -1,6 +1,6 @@
 {
-  "name": "@bitlakelab/cavs-hub",
-  "version": "0.3.0",
+  "name": "@bitlakelab/cav-hub",
+  "version": "0.4.0",
   "description": "Official TypeScript/JavaScript SDK for CAVS Hub — the deduplicating, content-addressed artifact store for AI, CI/CD and game pipelines.",
   "type": "module",
   "license": "Apache-2.0",

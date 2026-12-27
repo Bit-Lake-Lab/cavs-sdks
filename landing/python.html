@@ -63,10 +63,10 @@
           <div class="term-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="title">bash</span>
-            <button class="term-copy" data-copy="pip install cavs">copy</button>
+            <button class="term-copy" data-copy="pip install cav-hub">copy</button>
           </div>
           <div class="term-body">
-<div class="cmd"><span class="prompt">$</span> pip install cavs</div>
+<div class="cmd"><span class="prompt">$</span> pip install cav-hub</div>
           </div>
         </div>
         <p class="lead" style="margin-top:20px;">Requires Python 3.9 or newer. The SDK sends its version in <span class="mono">User-Agent</span> and <span class="mono">X-CAVS-Integration-Version</span>, and defaults <span class="mono">X-CAVS-Integration</span> to <span class="mono">python-sdk</span>.</p>
@@ -80,7 +80,7 @@
           <div class="term-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="title">upload &amp; download</span>
-            <button class="term-copy" data-copy="from cavs import CAVS
+            <button class="term-copy" data-copy="from cav_hub import CAVS
 
 client = CAVS.from_env()          # reads CAVS_TOKEN + CAVS_API
 
@@ -132,7 +132,7 @@ client.artifacts.download(artifact.reference, dest=&quot;./restored&quot;)">copy
       <div class="walk-item reveal">
         <h3><span class="wn">1</span> Install the package</h3>
         <p>Add <span class="mono">cavs</span> to your project. Pin it in <span class="mono">requirements.txt</span> or your lockfile for reproducible builds.</p>
-        <pre class="code"><span class="prompt">$</span> pip install cavs</pre>
+        <pre class="code"><span class="prompt">$</span> pip install cav-hub</pre>
       </div>
 
       <div class="walk-item reveal">
@@ -168,7 +168,7 @@ artifact = client.artifacts.<span class="fn">upload</span>(
         <h3><span class="wn">5</span> Use it in CI</h3>
         <p>Store the token as a secret and call the SDK from any job. The example below publishes a build artifact keyed by the commit sha.</p>
         <pre class="code"><span class="comment"># .github/workflows/publish.yml (job step)</span>
-<span class="prompt">-</span> <span class="fn">run</span>: pip install cavs &amp;&amp; python publish.py
+<span class="prompt">-</span> <span class="fn">run</span>: pip install cav-hub &amp;&amp; python publish.py
   <span class="fn">env</span>:
     CAVS_TOKEN: ${{ secrets.CAVS_TOKEN }}
     CAVS_API: https://cavsnode.com</pre>

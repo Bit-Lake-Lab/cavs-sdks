@@ -1,6 +1,6 @@
 {
-  "name": "@bitlakelab/dedup-sdk",
-  "version": "0.3.0",
+  "name": "@bitlakelab/cav-dedup",
+  "version": "0.4.0",
   "description": "Official TypeScript SDK for the CAVS Deduplication Service — content-defined chunking, tenant-scoped deduplication and versioned objects over your own object storage.",
   "type": "module",
   "license": "Apache-2.0",

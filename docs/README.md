@@ -15,8 +15,8 @@ upload → first download → versioning → metadata → secrets → CI example
 → limits → common errors → compatibility → uninstall → migration → full example →
 metrics).
 
-- [Python SDK (`cavs`)](python.md)
-- [TypeScript SDK (`@bitlakelab/cavs-hub`)](typescript.md)
+- [Python SDK (`cav-hub`)](python.md)
+- [TypeScript SDK (`@bitlakelab/cav-hub`)](typescript.md)
 - [GitHub Action (`upload-artifact`)](github-action.md)
 
 ## What's next

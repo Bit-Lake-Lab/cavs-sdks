@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CAVS Dedup Playground",
-  description: "A client for the CAVS Deduplication Service, built on @bitlakelab/dedup-sdk.",
+  description: "A client for the CAVS Deduplication Service, built on @bitlakelab/cav-dedup.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto max-w-6xl px-6 py-8">{children}</main>
         <footer className="mx-auto max-w-6xl px-6 pb-10 pt-4 text-[11px] text-muted">
           Every call on these pages runs server-side through{" "}
-          <code className="text-white/70">@bitlakelab/dedup-sdk</code>. The service-account token
+          <code className="text-white/70">@bitlakelab/cav-dedup</code>. The service-account token
           never reaches the browser.
         </footer>
       </body>

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   pypi:
-    name: Publish Python SDK to PyPI
+    name: Publish the Python SDK (cav-hub) to PyPI
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -29,6 +29,17 @@ jobs:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
         run: twine upload --non-interactive --skip-existing dist/*
+      # `cavs`, the package's old name: one last release that installs
+      # cav-hub, published after it so its dependency resolves.
+      - name: Build and publish the `cavs` compatibility package
+        working-directory: python-compat
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          python -m build
+          twine check dist/*
+          twine upload --non-interactive --skip-existing dist/*
 
   npm:
     name: Publish TypeScript SDK to npm
@@ -57,7 +68,7 @@ jobs:
         working-directory: dedup/sdk
     # Its own job rather than a second step in `npm`: the two packages version and
     # fail independently, and a broken dedup build should not stop the control-plane
-    # SDK from shipping. @bitlakelab/dedup-sdk had never been published at all — its
+    # SDK from shipping. @bitlakelab/cav-dedup had never been published at all — its
     # README documented an `npm install` that could not work.
     steps:
       - uses: actions/checkout@v4

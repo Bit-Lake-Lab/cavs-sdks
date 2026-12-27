@@ -6,8 +6,8 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from cavs._http import RetryConfig, Transport, parse_retry_after
-from cavs.exceptions import (
+from cav_hub._http import RetryConfig, Transport, parse_retry_after
+from cav_hub.exceptions import (
     AuthenticationError,
     AuthorizationError,
     CAVSError,

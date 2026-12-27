@@ -1,5 +1,5 @@
 /**
- * `@bitlakelab/dedup-sdk` — the official TypeScript SDK for the CAVS Deduplication
+ * `@bitlakelab/cav-dedup` — the official TypeScript SDK for the CAVS Deduplication
  * Service.
  *
  * It speaks the same `/api/v1/dedup` API the console uses, covering the control
@@ -46,4 +46,4 @@ export type {
 export * from "./types.js";
 
 /** The package version, reported in `X-CAVS-Client`. */
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";

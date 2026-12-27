@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from cavs.uri import ParsedURI, URIError, format_uri, parse
+from cav_hub.uri import ParsedURI, URIError, format_uri, parse
 
 
 def test_valid_vectors(uri_vectors):

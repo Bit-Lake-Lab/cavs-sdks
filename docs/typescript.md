@@ -1,4 +1,4 @@
-# TypeScript SDK (`@bitlakelab/cavs-hub`)
+# TypeScript SDK (`@bitlakelab/cav-hub`)
 
 The official TypeScript/JavaScript client for CAVS Hub. This guide follows the
 standard 17-point structure.
@@ -11,7 +11,7 @@ standard 17-point structure.
 ## 2. Installation
 
 ```bash
-npm install @bitlakelab/cavs-hub
+npm install @bitlakelab/cav-hub
 ```
 
 Ships ESM + CJS with type declarations.
@@ -24,7 +24,7 @@ export CAVS_API=https://cavsnode.com
 ```
 
 ```ts
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 const client = CAVS.fromEnv();     // or new CAVS({ token: "cavs_sk_...", api, org })
 ```
 
@@ -72,9 +72,9 @@ never logs presigned URLs.
 Prefer the [GitHub Action](github-action.md). To script it directly:
 
 ```yaml
-- run: npm i -g @bitlakelab/cavs-hub tsx
+- run: npm i -g @bitlakelab/cav-hub tsx
 - run: |
-    tsx -e 'import {CAVS} from "@bitlakelab/cavs-hub"; await CAVS.fromEnv().artifacts.upload({
+    tsx -e 'import {CAVS} from "@bitlakelab/cav-hub"; await CAVS.fromEnv().artifacts.upload({
       path:"./out", project:"vision-models", name:"classifier", kind:"model",
       version: process.env.GITHUB_SHA })'
   env:
@@ -106,7 +106,7 @@ triggers the `onDeprecation` callback.
 ## 14. Uninstall
 
 ```bash
-npm remove @bitlakelab/cavs-hub
+npm remove @bitlakelab/cav-hub
 ```
 
 ## 15. Migration
@@ -117,7 +117,7 @@ From hand-rolled `fetch` calls: swap them for `client.artifacts.*`. An injectabl
 ## 16. Full example
 
 ```ts
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 
 const client = CAVS.fromEnv();
 const run = await client.runs.create("vision-models", { name: "train", system: "node" });

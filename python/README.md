@@ -1,4 +1,8 @@
-# cavs — Python SDK for CAVS Hub
+# cav-hub — Python SDK for CAVS Hub
+
+> **Renamed in 0.4.0.** The package was `cavs` (`from cavs import CAVS`) up to 0.3.0. It is now
+> `cav-hub`, imported as `cav_hub`; the API is the same. The last `cavs` release only installs
+> `cav-hub` and keeps `import cavs` working with a `DeprecationWarning`.
 
 Official Python client for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub), the
 content-addressed, deduplicating artifact store for AI, CI/CD and build pipelines.
@@ -12,7 +16,7 @@ pinned by the shared vectors in [`../spec/contract/`](../spec/contract/).
 ## Install
 
 ```bash
-pip install cavs
+pip install cav-hub
 ```
 
 From this monorepo checkout:
@@ -25,7 +29,7 @@ pip install -e ".[dev]"
 ## Quickstart
 
 ```python
-from cavs import CAVS
+from cav_hub import CAVS
 
 client = CAVS.from_env()          # reads CAVS_TOKEN + CAVS_API
 
@@ -130,7 +134,7 @@ client.artifacts.upload(
 ## `cavs://` URIs
 
 ```python
-from cavs import parse, format_uri
+from cav_hub import parse, format_uri
 
 p = parse("cavs://acme-ai/vision-models/model/resnet50:1.4.0")
 p.org, p.name, p.version        # 'acme-ai', 'resnet50', '1.4.0'
@@ -155,7 +159,7 @@ CONTRACT §8:
 | upload / download transport | `UploadError` / `DownloadError` |
 
 ```python
-from cavs import CAVS, NotFoundError, RateLimitError
+from cav_hub import CAVS, NotFoundError, RateLimitError
 
 try:
     client.artifacts.get("does-not-exist")

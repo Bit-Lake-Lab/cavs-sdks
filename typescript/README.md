@@ -1,4 +1,4 @@
-# @bitlakelab/cavs-hub
+# @bitlakelab/cav-hub
 
 Official **TypeScript / JavaScript SDK** for [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) — the
 deduplicating, content-addressed artifact store for AI, CI/CD and build pipelines.
@@ -13,7 +13,7 @@ never read whole into memory — and every download is verified (`sha256 === oid
 ## Install
 
 ```bash
-npm install @bitlakelab/cavs-hub
+npm install @bitlakelab/cav-hub
 ```
 
 ## Authentication
@@ -28,7 +28,7 @@ Tokens are never printed in logs or errors. See [`../CONTRACT.md`](../CONTRACT.m
 ## Quick start
 
 ```ts
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 
 const client = CAVS.fromEnv();
 

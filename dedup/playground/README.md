@@ -1,7 +1,7 @@
 # CAVS Dedup Playground
 
 A Next.js client for the **CAVS Deduplication Service**, built entirely on
-[`@bitlakelab/dedup-sdk`](../sdk). It exists to exercise the service the way a real
+[`@bitlakelab/cav-dedup`](../sdk). It exists to exercise the service the way a real
 customer would: create a domain, create a namespace, push files at it, watch what
 deduplication actually did, restore them, version them, delete them, and collect the
 garbage afterwards.

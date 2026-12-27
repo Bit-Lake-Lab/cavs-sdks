@@ -7,7 +7,7 @@ import hashlib
 import httpx
 import pytest
 
-from cavs.exceptions import DownloadError
+from cav_hub.exceptions import DownloadError
 from conftest import Router, make_client
 
 PROJECT = "proj"

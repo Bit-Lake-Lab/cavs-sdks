@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bitlakelab/dedup-sdk": "file:../sdk",
+    "@bitlakelab/cav-dedup": "file:../sdk",
     "next": "^15.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

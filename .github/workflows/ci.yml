@@ -86,7 +86,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # The action depends on @cavs/sdk (file:../../typescript) — build it first.
+      # The action depends on @bitlakelab/cav-hub (file:../../typescript) — build it first.
       - run: npm ci && npm run build
         working-directory: typescript
       - run: npm ci

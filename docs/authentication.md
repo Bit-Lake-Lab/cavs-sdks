@@ -27,12 +27,12 @@ export CAVS_API=https://cavsnode.com     # or your self-hosted Hub
 ```
 
 ```python
-from cavs import CAVS
+from cav_hub import CAVS
 client = CAVS.from_env()                  # or CAVS(token="cavs_sk_...")
 ```
 
 ```ts
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 const client = CAVS.fromEnv();            // or new CAVS({ token: "cavs_sk_..." })
 ```
 

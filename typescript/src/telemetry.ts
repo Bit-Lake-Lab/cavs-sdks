@@ -9,7 +9,7 @@
  */
 
 /** The SDK version, embedded in the User-Agent and integration-version headers. */
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 
 /** Client identifier reported to the server. */
 export const CLIENT_ID = "javascript-sdk";

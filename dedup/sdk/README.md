@@ -1,4 +1,4 @@
-# @bitlakelab/dedup-sdk
+# @bitlakelab/cav-dedup
 
 Official **TypeScript SDK** for the **CAVS Deduplication Service** — the storage data
 plane that sits between your application and your object storage, splitting content
@@ -20,7 +20,7 @@ ESM + CJS with type declarations.
 ## Install
 
 ```bash
-npm install @bitlakelab/dedup-sdk
+npm install @bitlakelab/cav-dedup
 ```
 
 ## Authentication
@@ -70,7 +70,7 @@ reach the one bucket it writes to, not everything your organization has stored.
 ## Quick start
 
 ```ts
-import { CAVSDedup } from "@bitlakelab/dedup-sdk";
+import { CAVSDedup } from "@bitlakelab/cav-dedup";
 
 const cavs = CAVSDedup.fromEnv();
 
@@ -195,7 +195,7 @@ same key, safe to retry), `PlanLimitError` (402 — `details` carries the limit)
 (5xx, network, timeout).
 
 ```ts
-import { PlanLimitError } from "@bitlakelab/dedup-sdk";
+import { PlanLimitError } from "@bitlakelab/cav-dedup";
 
 try {
   await cavs.objects.put({ /* … */ });
