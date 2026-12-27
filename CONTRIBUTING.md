@@ -28,7 +28,6 @@ spec/
   openapi.yaml          # machine-readable API contract
   contract/             # language-neutral behavioural test cases + shared vectors
 docs/                   # documentation (per SDK + per integration)
-landing/                # the static landing site (GitHub Pages)
 testing/                # local Hub stack + the cross-SDK contract runner
 ```
 

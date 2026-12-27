@@ -118,7 +118,7 @@ Never commit tokens. SDKs redact them from logs and errors. See
 - [`docs/`](docs/) — per-SDK and per-integration guides (install → first upload →
   first download → metadata → CI example → errors → migration).
 - [`CONTRACT.md`](CONTRACT.md) — the canonical API contract.
-- [Landing site](https://bit-lake-lab.github.io/cavs-sdks/) — overview and integration walkthroughs.
+- [CAVS](https://bitlakelab.com/cavs) — the open-source core these SDKs build on.
 
 ## Development & testing
 
