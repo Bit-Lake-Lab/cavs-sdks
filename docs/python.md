@@ -1,4 +1,8 @@
-# Python SDK (`cavs`)
+# Python SDK (`cav-hub`)
+
+> **Renamed in 0.4.0.** The package was `cavs` (`from cavs import CAVS`) up to 0.3.0. It is now
+> `cav-hub`, imported as `cav_hub`; the API is the same. The last `cavs` release only installs
+> `cav-hub` and keeps `import cavs` working with a `DeprecationWarning`.
 
 The official Python client for CAVS Hub. This guide follows the standard
 17-point structure.
@@ -12,7 +16,7 @@ The official Python client for CAVS Hub. This guide follows the standard
 ## 2. Installation
 
 ```bash
-pip install cavs
+pip install cav-hub
 ```
 
 ## 3. Authentication
@@ -23,7 +27,7 @@ export CAVS_API=https://cavsnode.com
 ```
 
 ```python
-from cavs import CAVS
+from cav_hub import CAVS
 client = CAVS.from_env()          # or CAVS(token="cavs_sk_...", api="...", org="acme")
 ```
 
@@ -73,10 +77,10 @@ redacts the token from logs, `repr()` and exceptions.
 ## 9. CI example (GitHub Actions)
 
 ```yaml
-- run: pip install cavs
+- run: pip install cav-hub
 - run: |
     python - <<'PY'
-    from cavs import CAVS
+    from cav_hub import CAVS
     CAVS.from_env().artifacts.upload(path="./out/model", project="vision-models",
         name="classifier", kind="model", version="${{ github.sha }}")
     PY
@@ -133,7 +137,7 @@ Coming from ad-hoc `requests` calls or the CLI's HTTP surface: replace them with
 ## 16. Full example (train → upload → run → lineage)
 
 ```python
-from cavs import CAVS
+from cav_hub import CAVS
 
 client = CAVS.from_env()
 run = client.runs.create(project="vision-models", name="train-resnet50",

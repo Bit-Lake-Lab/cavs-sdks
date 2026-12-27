@@ -5,10 +5,10 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from cavs import CAVS
-from cavs.auth import redact_token, resolve_token
-from cavs.client import CAVS as ClientCAVS
-from cavs.exceptions import AuthenticationError, CAVSError
+from cav_hub import CAVS
+from cav_hub.auth import redact_token, resolve_token
+from cav_hub.client import CAVS as ClientCAVS
+from cav_hub.exceptions import AuthenticationError, CAVSError
 from conftest import Router, make_transport
 
 
@@ -91,7 +91,7 @@ def test_error_never_leaks_token_end_to_end():
     def handler(_req: httpx.Request) -> httpx.Response:
         return httpx.Response(401, json={"error": {"message": "bad token"}})
 
-    from cavs._http import Transport
+    from cav_hub._http import Transport
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     t = Transport(api="https://hub.test", token=token, client=client)

@@ -2,7 +2,7 @@
 
 Upload a file or directory to [CAVS Hub](https://github.com/Bit-Lake-Lab/cavs-hub) as a
 versioned, deduplicated, content-addressed artifact — straight from a workflow.
-Built on [`@bitlakelab/cavs-hub`](../../typescript).
+Built on [`@bitlakelab/cav-hub`](../../typescript).
 
 ## Usage
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import io
 
-from cavs.transfer import sha256_file, sha256_reader
+from cav_hub.transfer import sha256_file, sha256_reader
 
 
 def _content_for(vec: dict) -> bytes:

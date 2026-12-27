@@ -24,8 +24,8 @@ API, one permission model, one data plane and one set of metrics.
 
 | Package | Language | Status | Path |
 |---|---|---|---|
-| `cavs` | Python 3.9+ | 🟢 in this repo | [`python/`](python/) |
-| `@bitlakelab/cavs-hub` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
+| `cav-hub` | Python 3.9+ | 🟢 in this repo | [`python/`](python/) |
+| `@bitlakelab/cav-hub` | TypeScript / Node 18+ | 🟢 in this repo | [`typescript/`](typescript/) |
 | `cavs upload-artifact` | GitHub Action | 🟢 in this repo | [`integrations/github-action/`](integrations/github-action/) |
 | `mlflow-cavs`, `cavs-kfp`, Airflow provider, `cavs-go`, `CAVS.SDK`, Unity/Unreal | — | 🗺️ [roadmap](docs/ROADMAP.md) | — |
 
@@ -34,11 +34,11 @@ API, one permission model, one data plane and one set of metrics.
 ### Python
 
 ```bash
-pip install cavs
+pip install cav-hub
 ```
 
 ```python
-from cavs import CAVS
+from cav_hub import CAVS
 
 client = CAVS.from_env()          # reads CAVS_TOKEN + CAVS_API
 
@@ -58,11 +58,11 @@ client.artifacts.download(artifact.reference, dest="./restored")
 ### TypeScript
 
 ```bash
-npm install @bitlakelab/cavs-hub
+npm install @bitlakelab/cav-hub
 ```
 
 ```ts
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 
 const client = CAVS.fromEnv();
 

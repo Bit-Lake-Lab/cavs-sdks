@@ -1,7 +1,7 @@
-/** Entry point: wires the real `@actions/core` and `@bitlakelab/cavs-hub` into `run`. */
+/** Entry point: wires the real `@actions/core` and `@bitlakelab/cav-hub` into `run`. */
 
 import * as core from "@actions/core";
-import { CAVS } from "@bitlakelab/cavs-hub";
+import { CAVS } from "@bitlakelab/cav-hub";
 
 import { run } from "./run.js";
 

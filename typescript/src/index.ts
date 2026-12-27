@@ -1,5 +1,5 @@
 /**
- * `@bitlakelab/cavs-hub` — the official TypeScript/JavaScript SDK for CAVS Hub.
+ * `@bitlakelab/cav-hub` — the official TypeScript/JavaScript SDK for CAVS Hub.
  *
  * See CONTRACT.md for the canonical wire contract this package implements.
  */

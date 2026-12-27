@@ -8,8 +8,8 @@ import hashlib
 import httpx
 import pytest
 
-from cavs.exceptions import ChecksumError, DownloadError, UploadError
-from cavs.transfer import (
+from cav_hub.exceptions import ChecksumError, DownloadError, UploadError
+from cav_hub.transfer import (
     _safe_relative,
     collect_files,
     download_object,

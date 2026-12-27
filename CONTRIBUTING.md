@@ -20,8 +20,8 @@ up, make a change, and open a pull request.
 ## Repository layout
 
 ```
-python/                 # `cavs`            — Python SDK
-typescript/             # `@bitlakelab/cavs-hub`       — TypeScript/JavaScript SDK
+python/                 # `cav-hub`         — Python SDK
+typescript/             # `@bitlakelab/cav-hub`       — TypeScript/JavaScript SDK
 integrations/
   github-action/        # cavs upload-artifact GitHub Action
 spec/

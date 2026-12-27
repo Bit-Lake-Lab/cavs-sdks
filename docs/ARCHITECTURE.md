@@ -7,7 +7,7 @@ same `/api/v1` surface the CLI uses. There is no separate API per tool.
 Pipeline / engine / CI
         │
         ▼
-SDK (cavs / @bitlakelab/cavs-hub / GitHub Action) ── implements ──▶ CONTRACT.md
+SDK (cavs / @bitlakelab/cav-hub / GitHub Action) ── implements ──▶ CONTRACT.md
         │
         ▼
 CAVS Hub  /api/v1   (Go control plane; Rust CLI is the reference client)

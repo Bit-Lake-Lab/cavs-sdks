@@ -1,6 +1,6 @@
 import "server-only";
 
-import { CAVSDedup, DedupError } from "@bitlakelab/dedup-sdk";
+import { CAVSDedup, DedupError } from "@bitlakelab/cav-dedup";
 
 /**
  * The one place the token is read.

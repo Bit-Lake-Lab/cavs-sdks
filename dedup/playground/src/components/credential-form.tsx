@@ -4,7 +4,7 @@ import { useActionState } from "react";
 
 import { createCredential } from "@/app/actions";
 import { Check, Field, Submit } from "@/components/forms";
-import type { CredentialCreated, Namespace } from "@bitlakelab/dedup-sdk";
+import type { CredentialCreated, Namespace } from "@bitlakelab/cav-dedup";
 
 /**
  * Issue an S3 gateway credential.

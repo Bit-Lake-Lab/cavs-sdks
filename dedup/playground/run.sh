@@ -69,7 +69,7 @@ if [ ! -d "$sdk/node_modules" ]; then
 fi
 
 if [ "$build_sdk" -eq 1 ]; then
-  bold "Building @bitlakelab/dedup-sdk…"
+  bold "Building @bitlakelab/cav-dedup…"
   (cd "$sdk" && npm run build)
 fi
 

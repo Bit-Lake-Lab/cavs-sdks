@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cavs"
+version = "0.4.0"
+description = "Renamed: the CAVS Hub Python SDK is now cav-hub. This package only installs cav-hub and keeps `import cavs` working."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Bit Lake Lab", email = "admin@bitlakelab.com" }]
+keywords = ["cav", "cavs", "artifacts"]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["cav-hub>=0.4.0,<1"]
+
+[project.urls]
+Homepage = "https://pypi.org/project/cav-hub/"
+Source = "https://github.com/Bit-Lake-Lab/cavs-sdks/tree/main/python-compat"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cavs"]
