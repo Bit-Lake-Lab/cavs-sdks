@@ -11,7 +11,10 @@ permissions:
 jobs:
   python:
     name: Python SDK
-    runs-on: ubuntu-latest
+    # setup-python has no 3.9 build for Ubuntu 26.04 (ubuntu-latest since
+    # December 2026); 3.9 is still supported (requires-python >=3.9), so it
+    # runs on 24.04.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
